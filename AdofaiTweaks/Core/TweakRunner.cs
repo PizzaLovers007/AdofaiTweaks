@@ -101,12 +101,30 @@ internal class TweakRunner
                 continue;
             }
 
-            harmony.CreateClassProcessor(type).Patch();
+            try {
+                harmony.CreateClassProcessor(type).Patch();
+            } catch (Exception e) {
+                AdofaiTweaks.Logger.Error(
+                    $"Failed to apply patch class '{type.FullName}'. Skipping it.");
+                AdofaiTweaks.Logger.LogException(e);
+            }
         }
         foreach (TweakPatch patch in ValidTweakPatches) {
-            patch.Patch();
+            try {
+                patch.Patch();
+            } catch (Exception e) {
+                AdofaiTweaks.Logger.Error(
+                    $"Failed to apply patch '{patch.Metadata.PatchId}'. Skipping it.");
+                AdofaiTweaks.Logger.LogException(e);
+            }
         }
-        Tweak.OnPatch();
+        try {
+            Tweak.OnPatch();
+        } catch (Exception e) {
+            AdofaiTweaks.Logger.Error(
+                $"Failed to run OnPatch for tweak '{TweakMetadata.Id}'. The mod will stay enabled.");
+            AdofaiTweaks.Logger.LogException(e);
+        }
     }
 
     private void DisableTweak() {
