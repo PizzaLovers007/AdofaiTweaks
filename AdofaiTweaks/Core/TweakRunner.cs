@@ -93,7 +93,10 @@ internal class TweakRunner
     private void EnableTweak() {
         Tweak.OnEnable();
         foreach (Type type in GetAllNestedTypes(TweakMetadata.PatchesType)) {
-            harmony.CreateClassProcessor(type).Patch();
+            // since awc2027, umm utilizes harmony 2.4.3 which includes types w/o harmony attrs
+            if (type.GetCustomAttributes(typeof(HarmonyAttribute), true).Any()) {
+                harmony.CreateClassProcessor(type).Patch();
+            }
         }
         foreach (TweakPatch patch in ValidTweakPatches) {
             patch.Patch();
