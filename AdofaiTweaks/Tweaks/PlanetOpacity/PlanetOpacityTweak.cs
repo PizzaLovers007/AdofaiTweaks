@@ -4,6 +4,7 @@ using AdofaiTweaks.Core.Attributes;
 using AdofaiTweaks.Strings;
 using AdofaiTweaks.Utils;
 using HarmonyLib;
+using JetBrains.Annotations;
 using UnityEngine;
 
 namespace AdofaiTweaks.Tweaks.PlanetOpacity;
@@ -26,7 +27,7 @@ public class PlanetOpacityTweak : Tweak
         TweakStrings.Get(TranslationKeys.PlanetOpacity.DESCRIPTION);
 
     [SyncTweakSettings]
-    private PlanetOpacitySettings Settings { get; set; }
+    private static PlanetOpacitySettings Settings { get; set; }
 
     /// <inheritdoc/>
     public override void OnEnable() {
@@ -194,7 +195,9 @@ public class PlanetOpacityTweak : Tweak
     }
 
     private static void LoadPlanetColorWithRenderer(scrPlanet planet) {
-        planet.planetarySystem.LoadPlanetColors(0);
+        var system = planet.planetarySystem;
+        system.LoadPlanetColors(0);
+        system.ApplyMultiplanetColors();
     }
 
     private static readonly MethodInfo ScrPlanetLoadPlanetColorMethod =
@@ -212,25 +215,28 @@ public class PlanetOpacityTweak : Tweak
         if (redPlanet != null) {
             if (AdofaiTweaks.ReleaseNumber >= 128) {
                 LoadPlanetColorWithRenderer(redPlanet);
-            } else {
-                LoadPlanetColor(redPlanet);
+                return;
             }
+
+            LoadPlanetColor(redPlanet);
         }
 
         if (bluePlanet != null) {
             if (AdofaiTweaks.ReleaseNumber >= 128) {
                 LoadPlanetColorWithRenderer(bluePlanet);
-            } else {
-                LoadPlanetColor(bluePlanet);
+                return;
             }
+
+            LoadPlanetColor(bluePlanet);
         }
 
         if (greenPlanet != null) {
             if (AdofaiTweaks.ReleaseNumber >= 128) {
                 LoadPlanetColorWithRenderer(greenPlanet);
-            } else {
-                LoadPlanetColor(greenPlanet);
+                return;
             }
+
+            LoadPlanetColor(greenPlanet);
         }
     }
 }

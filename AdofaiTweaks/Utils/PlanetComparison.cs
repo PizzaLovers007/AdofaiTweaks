@@ -1,3 +1,4 @@
+using System.Linq;
 using JetBrains.Annotations;
 
 namespace AdofaiTweaks.Utils;
@@ -67,7 +68,11 @@ public static class PlanetComparison {
     /// <param name="planet">Planet to check from.</param>
     /// <returns><c>true</c> if the planet is a fake planet.</returns>
     public static bool IsFake(PlanetRenderer planet) {
-        return !planet || (!planet.IsRedPlanet() && !planet.IsBluePlanet() && !planet.IsGreenPlanet());
+        if (!planet) {
+            return true;
+        }
+
+        return !planet.IsRedPlanet() && !planet.IsBluePlanet() && !planet.IsGreenPlanet();
     }
 
     /// <summary>

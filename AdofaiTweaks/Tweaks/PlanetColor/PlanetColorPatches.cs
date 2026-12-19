@@ -148,11 +148,25 @@ internal static class PlanetColorPatches
     }
 
     [TweakPatch(
+        "PlanetColorPatches.ReapplyColorOncePlanetarySystemInit",
+        "PlanetarySystem",
+        "Init")]
+    private static class ReapplyColorOncePlanetarySystemInitPatch {
+        public static void Postfix() => PlanetColorTweak.UpdatePlanetColors(true);
+    }
+
+    [TweakPatch(
         "PlanetColorPatches.DoNotColorMultiplanet",
         "PlanetarySystem",
         "ApplyMultiplanetColors")]
-    private static class DoNotColorMultiplanetPatch {
-        public static bool Prefix() => !Green.Enabled;
+    private static class OverrideMultiplanetColorPatch {
+        public static void Postfix(PlanetarySystem __instance) {
+            if (!Green.Enabled) {
+                return;
+            }
+
+            PlanetColorTweak.ForceUpdateAllPlanetColors(__instance);
+        }
     }
 
     [TweakPatch(
