@@ -103,11 +103,11 @@ internal class TweakPatch
             AdofaiTweaks.Logger.Log($"Applying patch {Metadata.PatchId}");
 #endif
 
-            foreach (MethodInfo method in PatchTargetMethods) {
-                List<HarmonyMethod> hardcodedMethods = new List<HarmonyMethod>();
+            foreach (var method in PatchTargetMethods) {
+                var hardcodedMethods = new List<HarmonyMethod>();
 
-                foreach (string methodName in _hardcodedMethodNames) {
-                    MethodInfo patchMethod = AccessTools.Method(PatchType, methodName);
+                foreach (var methodName in _hardcodedMethodNames) {
+                    var patchMethod = AccessTools.Method(PatchType, methodName);
                     hardcodedMethods.Add(patchMethod == null ? null : new HarmonyMethod(patchMethod));
                 }
 
@@ -131,8 +131,8 @@ internal class TweakPatch
 #if DEBUG
             AdofaiTweaks.Logger.Log($"Cancelling patch {Metadata.PatchId}");
 #endif
-            foreach (MethodInfo original in PatchTargetMethods) {
-                foreach (MethodInfo patch in PatchType.GetMethods()) {
+            foreach (var original in PatchTargetMethods) {
+                foreach (var patch in PatchType.GetMethods()) {
                     Harmony.Unpatch(original, patch);
                 }
             }

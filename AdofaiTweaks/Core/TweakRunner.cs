@@ -58,14 +58,14 @@ internal class TweakRunner
         harmony = new Harmony("adofai_tweaks." + TweakMetadata.Id);
 
         // Setup TweakPatch list
-        foreach (Type type in TweakMetadata.PatchesType.GetNestedTypes(AccessTools.all)) {
-            TweakPatchAttribute attr = type.GetCustomAttributes(false).OfType<TweakPatchAttribute>()?.FirstOrDefault();
+        foreach (var type in TweakMetadata.PatchesType.GetNestedTypes(AccessTools.all)) {
+            var attr = type.GetCustomAttributes(false).OfType<TweakPatchAttribute>()?.FirstOrDefault();
             if (attr != null) {
-                TweakPatch tweakPatch = new TweakPatch(type, attr, harmony);
+                var tweakPatch = new TweakPatch(type, attr, harmony);
 
                 // Find a ID-duplicating patch and ignore the current patch
                 // if found one
-                TweakPatch duplicatePatch = TweakPatches.FirstOrDefault(p => p.Metadata.PatchId.Equals(attr.PatchId));
+                var duplicatePatch = TweakPatches.FirstOrDefault(p => p.Metadata.PatchId.Equals(attr.PatchId));
                 if (duplicatePatch != null) {
                     AdofaiTweaks.Logger.Log($"Patch with the ID of '{duplicatePatch.Metadata.PatchId}' is already registered. Please check if you have two patches with the same ID.");
                 } else {
@@ -83,8 +83,8 @@ internal class TweakRunner
     }
 
     private Type[] GetAllNestedTypes(Type[] types) {
-        List<Type> typeList = new List<Type>(types.ToArray());
-        foreach (Type t in types) {
+        var typeList = new List<Type>(types.ToArray());
+        foreach (var t in types) {
             typeList.Add(GetAllNestedTypes(t));
         }
         return typeList.ToArray();
@@ -92,13 +92,13 @@ internal class TweakRunner
 
     private void EnableTweak() {
         Tweak.OnEnable();
-        foreach (Type type in GetAllNestedTypes(TweakMetadata.PatchesType)) {
+        foreach (var type in GetAllNestedTypes(TweakMetadata.PatchesType)) {
             // since awc2027, umm utilizes harmony 2.4.3 which includes types w/o harmony attrs
             if (type.GetCustomAttributes(typeof(HarmonyAttribute), true).Any()) {
                 harmony.CreateClassProcessor(type).Patch();
             }
         }
-        foreach (TweakPatch patch in ValidTweakPatches) {
+        foreach (var patch in ValidTweakPatches) {
             patch.Patch();
         }
         Tweak.OnPatch();
@@ -107,7 +107,7 @@ internal class TweakRunner
     private void DisableTweak() {
         Tweak.OnDisable();
         harmony.UnpatchAll(harmony.Id);
-        foreach (TweakPatch patch in ValidTweakPatches) {
+        foreach (var patch in ValidTweakPatches) {
             patch.Unpatch();
         }
         Tweak.OnUnpatch();
@@ -240,7 +240,7 @@ internal class TweakRunner
             GUILayout.Label("<color=#a7a7a7><i>List of patches</i></color>");
 
             using (new MoreGUILayout.IndentScope()) {
-                foreach (TweakPatch patch in TweakPatches) {
+                foreach (var patch in TweakPatches) {
                     if (patch.IsEnabled !=
                         GUILayout.Toggle(
                             patch.IsEnabled,

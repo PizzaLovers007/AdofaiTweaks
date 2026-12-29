@@ -125,7 +125,7 @@ internal static class PlanetColorPatches
             }
 
             __instance.SetRainbow(false);
-            Color color = planetColor.ToRealColor();
+            var color = planetColor.ToRealColor();
             __instance.EnableCustomColor();
             __instance.SetPlanetColor(color);
             __instance.SetTailColor(color);

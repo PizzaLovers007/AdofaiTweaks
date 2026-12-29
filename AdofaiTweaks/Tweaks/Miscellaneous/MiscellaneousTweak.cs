@@ -55,7 +55,7 @@ public class MiscellaneousTweak : Tweak
             using (new MoreGUILayout.IndentScope()) {
                 // Hitsound volume slider
                 // ReSharper disable once CompareOfFloatsByEqualityOperator
-                bool valueChanged = Settings.HitsoundVolumeScale == (
+                var valueChanged = Settings.HitsoundVolumeScale == (
                     Settings.HitsoundVolumeScale =
                         Mathf.Min(
                             MoreGUILayout.NamedSlider(

@@ -53,7 +53,7 @@ internal static class KeyLimiterPatches
             }
 
             // Only count the limited keys
-            MainStateCount stateCount =
+            var stateCount =
                 (MainStateCount)GetStateCountMethod.Invoke(__instance, new object[] { state });
             __result =
                 stateCount.keys
@@ -98,7 +98,7 @@ internal static class KeyLimiterPatches
             }
 
             // Only count the limited keys
-            MainStateCount stateCount =
+            var stateCount =
                 (MainStateCount)GetStateCountMethod.Invoke(__instance, new object[] { state });
             __result =
                 stateCount.keys

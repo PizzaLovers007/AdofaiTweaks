@@ -71,12 +71,12 @@ public class TweakKeyShortcut
     /// </summary>
     /// <returns>Whether the shortcut is precisely triggered.</returns>
     public bool CheckShortcut() {
-        bool holdingCtrl =
+        var holdingCtrl =
             Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)
                                               || Input.GetKey(KeyCode.LeftMeta) || Input.GetKey(KeyCode.RightMeta);
-        bool holdingShift =
+        var holdingShift =
             Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-        bool holdingAlt =
+        var holdingAlt =
             Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
 
         return PressCtrl == holdingCtrl
@@ -114,7 +114,7 @@ public class TweakKeyShortcut
             }
             GUILayout.Box(PressKey.ToString());
             GUI.color = oldColor;
-            string changeOrDoneText =
+            var changeOrDoneText =
                 TweakStrings.Get(IsListening
                     ? TranslationKeys.Global.SHORTCUT_DONE
                     : TranslationKeys.Global.SHORTCUT_CHANGE_KEY);

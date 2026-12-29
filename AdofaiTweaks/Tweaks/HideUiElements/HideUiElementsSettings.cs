@@ -71,12 +71,12 @@ public class HideUiElementsSettings : TweakSettings
         var uiController = scrUIController.instance;
         var selectedProfile = RecordingMode ? RecordingProfile : PlayingProfile;
 
-        bool hideEverything = selectedProfile.HideEverything;
-        bool hideOtto = hideEverything || selectedProfile.HideOtto;
-        bool hideTimingTarget = hideEverything || selectedProfile.HideTimingTarget;
-        bool hideNoFail = hideEverything || selectedProfile.HideNoFailIcon;
-        bool hideBeta = hideEverything || selectedProfile.HideBeta;
-        bool hideTitle = hideEverything || selectedProfile.HideTitle;
+        var hideEverything = selectedProfile.HideEverything;
+        var hideOtto = hideEverything || selectedProfile.HideOtto;
+        var hideTimingTarget = hideEverything || selectedProfile.HideTimingTarget;
+        var hideNoFail = hideEverything || selectedProfile.HideNoFailIcon;
+        var hideBeta = hideEverything || selectedProfile.HideBeta;
+        var hideTitle = hideEverything || selectedProfile.HideTitle;
 
         var tweakEnabled = AdofaiTweaks.IsEnabled && IsEnabled;
         hideEverything &= tweakEnabled;
@@ -88,7 +88,7 @@ public class HideUiElementsSettings : TweakSettings
 
         RDC.noHud = hideEverything;
 
-        bool isEditingLevel = (bool)_isEditingLevelProperty.GetValue(
+        var isEditingLevel = (bool)_isEditingLevelProperty.GetValue(
             AdofaiTweaks.ReleaseNumber >= 94 ? null : scnEditor.instance);
 
         if (isEditingLevel) {
@@ -113,7 +113,7 @@ public class HideUiElementsSettings : TweakSettings
 
         if (SteamIntegrationChecker.Check() && !string.IsNullOrEmpty(GCS.steamBranchName))
         {
-            scrEnableIfBeta enableIfBeta =
+            var enableIfBeta =
                 Resources.FindObjectsOfTypeAll<scrEnableIfBeta>().FirstOrDefault();
             if (enableIfBeta && enableIfBeta.gameObject.activeSelf == hideBeta) {
                 enableIfBeta.gameObject.SetActive(!hideBeta);

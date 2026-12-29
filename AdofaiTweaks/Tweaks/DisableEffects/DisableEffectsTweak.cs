@@ -62,7 +62,7 @@ public class DisableEffectsTweak : Tweak
                     _scrollPosition = scroll.scrollPosition;
 
                     foreach (Filter f in Enum.GetValues(typeof(Filter))) {
-                        bool flag = GUILayout.Toggle(_filterExcludeDict[f], RDString.GetEnumValue(f));
+                        var flag = GUILayout.Toggle(_filterExcludeDict[f], RDString.GetEnumValue(f));
                         if (_filterExcludeDict[f] != flag) {
                             _filterExcludeDict[f] = flag;
                             UpdateExcludeList();
@@ -99,11 +99,11 @@ public class DisableEffectsTweak : Tweak
                 TweakStrings.Get(TranslationKeys.DisableEffects.SCREEN_SHAKE));
 
         // Move track
-        string trackMaxFormat =
+        var trackMaxFormat =
             Settings.MoveTrackMax > DisableEffectsSettings.MOVE_TRACK_UPPER_BOUND
                 ? TweakStrings.Get(TranslationKeys.DisableEffects.TILE_MOVEMENT_UNLIMITED)
                 : "{0}";
-        float newTrackMax =
+        var newTrackMax =
             MoreGUILayout.NamedSlider(
                 TweakStrings.Get(TranslationKeys.DisableEffects.TILE_MOVEMENT_MAX),
                 Settings.MoveTrackMax,

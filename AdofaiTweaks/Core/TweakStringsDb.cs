@@ -52,7 +52,7 @@ internal class TweakStringsDb
         if (!cache.ContainsKey(language)) {
             LoadFromDb(language);
         }
-        Dictionary<string, TweakString> dict = cache[language];
+        var dict = cache[language];
         if (!dict.TryGetValue(key, out var value)) {
             return $"no such key {key}";
         }

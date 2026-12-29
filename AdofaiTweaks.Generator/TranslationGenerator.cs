@@ -29,9 +29,9 @@ namespace AdofaiTweaks.Generator
             using (var db = new LiteDatabase("TweakStrings.db")) {
                 db.DropCollection(typeof(TweakString).Name);
                 var collection = db.GetCollection<TweakString>();
-                using (FileStream stream = File.OpenRead("translations.xlsx"))
-                using (IExcelDataReader excelReader = ExcelReaderFactory.CreateReader(stream)) {
-                    DataSet dataSet = excelReader.AsDataSet(new ExcelDataSetConfiguration() {
+                using (var stream = File.OpenRead("translations.xlsx"))
+                using (var excelReader = ExcelReaderFactory.CreateReader(stream)) {
+                    var dataSet = excelReader.AsDataSet(new ExcelDataSetConfiguration() {
                         ConfigureDataTable = (_) => new ExcelDataTableConfiguration() {
                             UseHeaderRow = true,
                         },
@@ -51,9 +51,9 @@ namespace AdofaiTweaks.Generator
         }
 
         private static IEnumerable<TweakString> ReadTweakStrings(DataTable table) {
-            string tweakNameUpperCamel = PascalToUpperCamel(table.TableName);
-            foreach (DataRow row in table.Select()) {
-                string key = tweakNameUpperCamel + "_" + (row["KEY"] as string);
+            var tweakNameUpperCamel = PascalToUpperCamel(table.TableName);
+            foreach (var row in table.Select()) {
+                var key = tweakNameUpperCamel + "_" + (row["KEY"] as string);
                 foreach (LanguageEnum language in Enum.GetValues(typeof(LanguageEnum))) {
                     yield return new TweakString() {
                         Key = key,
@@ -65,18 +65,18 @@ namespace AdofaiTweaks.Generator
         }
 
         private static void GenerateKeyClass() {
-            CompilerParameters parameters = new CompilerParameters() {
+            var parameters = new CompilerParameters() {
                 GenerateExecutable = false,
                 OutputAssembly = "AdofaiTweaks.Strings.dll",
             };
 
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
             sb.Append("namespace AdofaiTweaks.Strings { ");
             sb.Append("public class TranslationKeys { ");
 
-            using (FileStream stream = File.OpenRead("translations.xlsx"))
-            using (IExcelDataReader excelReader = ExcelReaderFactory.CreateReader(stream)) {
-                DataSet dataSet = excelReader.AsDataSet(new ExcelDataSetConfiguration() {
+            using (var stream = File.OpenRead("translations.xlsx"))
+            using (var excelReader = ExcelReaderFactory.CreateReader(stream)) {
+                var dataSet = excelReader.AsDataSet(new ExcelDataSetConfiguration() {
                     ConfigureDataTable = (_) => new ExcelDataTableConfiguration() {
                         UseHeaderRow = true,
                     },
@@ -88,17 +88,17 @@ namespace AdofaiTweaks.Generator
                         continue;
                     }
 
-                    string tweakName = table.TableName;
-                    string tweakNameUpperCamel = PascalToUpperCamel(table.TableName);
+                    var tweakName = table.TableName;
+                    var tweakNameUpperCamel = PascalToUpperCamel(table.TableName);
                     sb.Append("public class ").Append(tweakName).Append(" { ");
-                    foreach (DataRow row in table.Select()) {
-                        string shortKey = (row["KEY"] as string).ToUpper();
+                    foreach (var row in table.Select()) {
+                        var shortKey = (row["KEY"] as string).ToUpper();
                         if (shortKey.StartsWith("I_")) {
                             // Ignore key if we don't want to generate code for
                             // it
                             continue;
                         }
-                        string fullKey = tweakNameUpperCamel + "_" + shortKey;
+                        var fullKey = tweakNameUpperCamel + "_" + shortKey;
                         sb.AppendFormat("public static string {0} = \"{1}\"; ", shortKey, fullKey);
                     }
                     sb.Append("} ");
@@ -116,9 +116,9 @@ namespace AdofaiTweaks.Generator
             if (string.IsNullOrEmpty(s)) {
                 return s;
             }
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
             sb.Append(s[0]);
-            for (int i = 1; i < s.Length; i++) {
+            for (var i = 1; i < s.Length; i++) {
                 if (char.IsUpper(s[i])) {
                     sb.Append('_').Append(s[i]);
                 } else {

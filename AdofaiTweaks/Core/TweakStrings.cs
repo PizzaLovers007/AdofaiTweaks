@@ -76,7 +76,7 @@ public static class TweakStrings
     /// <returns>The translated string.</returns>
     public static string GetForLanguage(
         string key, LanguageEnum language, params object[] args) {
-        string format = TweakStringsDb.Instance.GetForLanguage(language, key);
+        var format = TweakStringsDb.Instance.GetForLanguage(language, key);
         if (format == null) {
             return $"no such key {key}";
         }

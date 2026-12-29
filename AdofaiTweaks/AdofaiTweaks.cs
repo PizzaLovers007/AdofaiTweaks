@@ -106,12 +106,12 @@ public static class AdofaiTweaks
     /// Starts all tweak runners.
     /// </summary>
     private static void StartTweaks() {
-        HashSet<string> tweakIds = new HashSet<string>();
+        var tweakIds = new HashSet<string>();
 
         // Create runners for all the tweaks
-        foreach (Type tweakType in allTweakTypes) {
+        foreach (var tweakType in allTweakTypes) {
             // Verify tweaks do not have conflicting IDs
-            RegisterTweakAttribute registerAttribute =
+            var registerAttribute =
                 tweakType.GetCustomAttribute<RegisterTweakAttribute>();
             if (tweakIds.Contains(registerAttribute.Id)) {
                 throw new InvalidOperationException(
@@ -119,13 +119,13 @@ public static class AdofaiTweaks
             }
 
             // Create the tweak
-            ConstructorInfo constructor = tweakType.GetConstructor(new Type[] { });
-            Tweak tweak = (Tweak)constructor.Invoke(null);
-            TweakSettings settings =
+            var constructor = tweakType.GetConstructor(new Type[] { });
+            var tweak = (Tweak)constructor.Invoke(null);
+            var settings =
                 synchronizer.GetSettingsForType(registerAttribute.SettingsType);
 
             // Create and register the runner
-            TweakRunner runner = new TweakRunner(tweak, settings);
+            var runner = new TweakRunner(tweak, settings);
             tweakRunners.Add(runner);
             synchronizer.Register(runner.Tweak);
             synchronizer.Register(runner.TweakMetadata.PatchesType);
@@ -135,7 +135,7 @@ public static class AdofaiTweaks
         synchronizer.Sync();
 
         // Start all runners
-        foreach (TweakRunner runner in tweakRunners) {
+        foreach (var runner in tweakRunners) {
             runner.Start();
         }
     }
@@ -145,7 +145,7 @@ public static class AdofaiTweaks
     /// </summary>
     private static void StopTweaks() {
         // Stop all runners
-        foreach (TweakRunner runner in tweakRunners) {
+        foreach (var runner in tweakRunners) {
             runner.Stop();
             synchronizer.Unregister(runner.Tweak);
             synchronizer.Unregister(runner.TweakMetadata.PatchesType);
@@ -197,11 +197,11 @@ public static class AdofaiTweaks
                         : null,
                 });
             foreach (LanguageEnum language in Enum.GetValues(typeof(LanguageEnum))) {
-                string langString =
+                var langString =
                     TweakStrings.GetForLanguage(TranslationKeys.Global.LANGUAGE_NAME, language);
 
                 // Set special styles for selected and Korean language
-                GUIStyle style = new GUIStyle(GUI.skin.button);
+                var style = new GUIStyle(GUI.skin.button);
                 if (language == GlobalSettings.Language) {
                     if (language.IsSymbolLanguage()) {
                         style.font = TweakAssets.KoreanBoldFont;
@@ -214,10 +214,10 @@ public static class AdofaiTweaks
                     style.fontSize = 15;
                 }
 
-                bool click = GUILayout.Button(langString, style);
+                var click = GUILayout.Button(langString, style);
                 if (click) {
                     GlobalSettings.Language = language;
-                    foreach (TweakRunner runner in tweakRunners) {
+                    foreach (var runner in tweakRunners) {
                         runner.OnLanguageChange();
                     }
                 }
@@ -228,7 +228,7 @@ public static class AdofaiTweaks
 
         // Show each tweak's GUI
         GUILayout.Space(4);
-        foreach (TweakRunner runner in tweakRunners) {
+        foreach (var runner in tweakRunners) {
             runner.OnGUI();
         }
 
@@ -254,7 +254,7 @@ public static class AdofaiTweaks
     /// </summary>
     /// <param name="modEntry">UMM's mod entry for AdofaiTweaks.</param>
     private static void OnHideGUI(UnityModManager.ModEntry modEntry) {
-        foreach (TweakRunner runner in tweakRunners) {
+        foreach (var runner in tweakRunners) {
             runner.OnHideGUI();
         }
         synchronizer.Save(modEntry);
@@ -277,7 +277,7 @@ public static class AdofaiTweaks
     /// seconds.
     /// </param>
     private static void OnUpdate(UnityModManager.ModEntry modEntry, float deltaTime) {
-        foreach (TweakRunner runner in tweakRunners) {
+        foreach (var runner in tweakRunners) {
             runner.OnUpdate(deltaTime);
         }
 
@@ -290,8 +290,8 @@ public static class AdofaiTweaks
     /// <param name="path">The path to the assembly.</param>
     private static void LoadAssembly(string path) {
         // Load other assemblies
-        using FileStream stream = new FileStream(path, FileMode.Open);
-        byte[] data = new byte[stream.Length];
+        using var stream = new FileStream(path, FileMode.Open);
+        var data = new byte[stream.Length];
         stream.Read(data, 0, data.Length);
         AppDomain.CurrentDomain.Load(data);
     }

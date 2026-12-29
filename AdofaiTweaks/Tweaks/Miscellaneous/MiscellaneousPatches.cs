@@ -35,7 +35,7 @@ internal static class MiscellaneousPatches
                 return;
             }
             ___TimeX += Time.deltaTime;
-            for (int i = 0; i < RANGES.GetLength(0); i++) {
+            for (var i = 0; i < RANGES.GetLength(0); i++) {
                 if (RANGES[i, 0] - 0.01 <= ___TimeX && ___TimeX < RANGES[i, 1] + 0.01f) {
                     ___TimeX += 0.15f;
                 }
@@ -59,7 +59,7 @@ internal static class MiscellaneousPatches
             }
             var mouseScrollDelta = Input.mouseScrollDelta;
             if (Mathf.Abs(mouseScrollDelta.y) > 0.05f) {
-                float originalZoom = scrCamera.instance.userSizeMultiplier;
+                var originalZoom = scrCamera.instance.userSizeMultiplier;
                 DOTween.To(
                         () => scrCamera.instance.userSizeMultiplier,
                         unused => scrCamera.instance.userSizeMultiplier = originalZoom,
@@ -79,13 +79,13 @@ internal static class MiscellaneousPatches
     {
         public static void Postfix(ref LevelEvent evnt, ref List<scrFloor> floors) {
             if (evnt.eventType == LevelEventType.SetHitsound && Settings.IsEnabled && Settings.SetHitsoundVolume) {
-                int floor = evnt.floor;
-                GameObject gameObject = floors[floor].gameObject;
+                var floor = evnt.floor;
+                var gameObject = floors[floor].gameObject;
 
-                ffxSetHitsound[] ffxSetHitsounds = gameObject.GetComponentsInChildren<ffxSetHitsound>();
+                var ffxSetHitsounds = gameObject.GetComponentsInChildren<ffxSetHitsound>();
 
                 if (ffxSetHitsounds != null) {
-                    foreach (ffxSetHitsound ffxSetHitsound in ffxSetHitsounds) {
+                    foreach (var ffxSetHitsound in ffxSetHitsounds) {
                         Settings.UpdateVolume(ffxSetHitsound);
                     }
                 }

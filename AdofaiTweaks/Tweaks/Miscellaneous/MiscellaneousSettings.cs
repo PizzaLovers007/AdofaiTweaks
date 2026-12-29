@@ -62,7 +62,7 @@ public class MiscellaneousSettings : TweakSettings
             return;
         }
 
-        scrConductor instance = scrConductor.instance;
+        var instance = scrConductor.instance;
         if (instance) {
             if (HitsoundForceVolume) {
                 instance.hitSoundVolume = HitsoundVolumeScale;

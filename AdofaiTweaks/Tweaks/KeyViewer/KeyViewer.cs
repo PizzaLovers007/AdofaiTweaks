@@ -105,10 +105,10 @@ internal class KeyViewer : MonoBehaviour {
     /// Unity's Awake lifecycle event handler. Creates the key viewer.
     /// </summary>
     protected void Awake() {
-        Canvas mainCanvas = gameObject.AddComponent<Canvas>();
+        var mainCanvas = gameObject.AddComponent<Canvas>();
         mainCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
         mainCanvas.sortingOrder = 10001;
-        CanvasScaler scaler = gameObject.AddComponent<CanvasScaler>();
+        var scaler = gameObject.AddComponent<CanvasScaler>();
         scaler.referenceResolution = new Vector2(1920, 1080);
 
         UpdateKeys();
@@ -132,42 +132,42 @@ internal class KeyViewer : MonoBehaviour {
         keyTexts = new Dictionary<KeyCode, Text>();
         keyCountTexts = new Dictionary<KeyCode, Text>();
         keyPrevStates = new Dictionary<KeyCode, bool>();
-        foreach (KeyCode code in Profile.ActiveKeys) {
+        foreach (var code in Profile.ActiveKeys) {
             if (!keyCounts.ContainsKey(code)) {
                 keyCounts[code] = 0;
             }
 
-            GameObject keyBgObj = new GameObject();
+            var keyBgObj = new GameObject();
             keyBgObj.transform.SetParent(keysObject.transform);
-            Image bgImage = keyBgObj.AddComponent<Image>();
+            var bgImage = keyBgObj.AddComponent<Image>();
             bgImage.sprite = TweakAssets.KeyBackgroundSprite;
             bgImage.color = Profile.ReleasedBackgroundColor;
             keyBgImages[code] = bgImage;
             bgImage.type = Image.Type.Sliced;
 
-            GameObject keyOutlineObj = new GameObject();
+            var keyOutlineObj = new GameObject();
             keyOutlineObj.transform.SetParent(keysObject.transform);
-            Image outlineImage = keyOutlineObj.AddComponent<Image>();
+            var outlineImage = keyOutlineObj.AddComponent<Image>();
             outlineImage.sprite = TweakAssets.KeyOutlineSprite;
             outlineImage.color = Profile.ReleasedOutlineColor;
             keyOutlineImages[code] = outlineImage;
             outlineImage.type = Image.Type.Sliced;
 
-            GameObject keyTextObj = new GameObject();
+            var keyTextObj = new GameObject();
             keyTextObj.transform.SetParent(keysObject.transform);
-            Text text = keyTextObj.AddComponent<Text>();
+            var text = keyTextObj.AddComponent<Text>();
             text.font = RDString.GetFontDataForLanguage(SystemLanguage.English).font;
             text.color = Profile.ReleasedTextColor;
             text.alignment = TextAnchor.UpperCenter;
-            if (!KEY_TO_STRING.TryGetValue(code, out string codeString)) {
+            if (!KEY_TO_STRING.TryGetValue(code, out var codeString)) {
                 codeString = code.ToString();
             }
             text.text = codeString;
             keyTexts[code] = text;
 
-            GameObject keyCountTextObj = new GameObject();
+            var keyCountTextObj = new GameObject();
             keyCountTextObj.transform.SetParent(keysObject.transform);
-            Text countText = keyCountTextObj.AddComponent<Text>();
+            var countText = keyCountTextObj.AddComponent<Text>();
             countText.font = RDString.GetFontDataForLanguage(SystemLanguage.English).font;
             countText.color = Profile.ReleasedTextColor;
             countText.alignment = TextAnchor.LowerCenter;
@@ -184,11 +184,11 @@ internal class KeyViewer : MonoBehaviour {
     /// Updates the position, size, and color of the displayed keys.
     /// </summary>
     public void UpdateLayout() {
-        int count = keyOutlineImages.Keys.Count;
+        var count = keyOutlineImages.Keys.Count;
         float keyHeight = Profile.ShowKeyPressTotal ? 150 : 100;
         float spacing = 10;
-        float width = count * KEY_WIDTH + (count - 1) * spacing;
-        Vector2 pos = new Vector2(Profile.KeyViewerXPos, Profile.KeyViewerYPos);
+        var width = count * KEY_WIDTH + (count - 1) * spacing;
+        var pos = new Vector2(Profile.KeyViewerXPos, Profile.KeyViewerYPos);
 
         keysRectTransform.anchorMin = pos;
         keysRectTransform.anchorMax = pos;
@@ -198,10 +198,10 @@ internal class KeyViewer : MonoBehaviour {
         keysRectTransform.localScale = new Vector3(1, 1, 1) * Profile.KeyViewerSize / 100f;
 
         float x = 0;
-        foreach (KeyCode code in keyOutlineImages.Keys) {
+        foreach (var code in keyOutlineImages.Keys) {
             DOTween.Kill(TweenIdForKeyCode(code));
 
-            Image bgImage = keyBgImages[code];
+            var bgImage = keyBgImages[code];
             bgImage.rectTransform.anchorMin = Vector2.zero;
             bgImage.rectTransform.anchorMax = Vector2.zero;
             bgImage.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -209,7 +209,7 @@ internal class KeyViewer : MonoBehaviour {
             bgImage.rectTransform.anchoredPosition =
                 new Vector2(x + KEY_WIDTH / 2, keyHeight / 2);
 
-            Image outlineImage = keyOutlineImages[code];
+            var outlineImage = keyOutlineImages[code];
             outlineImage.rectTransform.anchorMin = Vector2.zero;
             outlineImage.rectTransform.anchorMax = Vector2.zero;
             outlineImage.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -217,8 +217,8 @@ internal class KeyViewer : MonoBehaviour {
             outlineImage.rectTransform.anchoredPosition =
                 new Vector2(x + KEY_WIDTH / 2, keyHeight / 2);
 
-            float heightOffset = Profile.ShowKeyPressTotal ? 0 : keyHeight / 20f;
-            Text text = keyTexts[code];
+            var heightOffset = Profile.ShowKeyPressTotal ? 0 : keyHeight / 20f;
+            var text = keyTexts[code];
             text.rectTransform.anchorMin = Vector2.zero;
             text.rectTransform.anchorMax = Vector2.zero;
             text.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -231,7 +231,7 @@ internal class KeyViewer : MonoBehaviour {
             text.alignment =
                 Profile.ShowKeyPressTotal ? TextAnchor.UpperCenter : TextAnchor.MiddleCenter;
 
-            Text countText = keyCountTexts[code];
+            var countText = keyCountTexts[code];
             countText.rectTransform.anchorMin = Vector2.zero;
             countText.rectTransform.anchorMax = Vector2.zero;
             countText.rectTransform.pivot = new Vector2(0.5f, 0.5f);
@@ -244,7 +244,7 @@ internal class KeyViewer : MonoBehaviour {
             countText.gameObject.SetActive(Profile.ShowKeyPressTotal);
 
             // Press/release state
-            Vector3 scale = new Vector3(1, 1, 1);
+            var scale = new Vector3(1, 1, 1);
             if (keyPrevStates[code]) {
                 bgImage.color = Profile.PressedBackgroundColor;
                 outlineImage.color = Profile.PressedOutlineColor;
@@ -271,34 +271,34 @@ internal class KeyViewer : MonoBehaviour {
     /// </summary>
     /// <param name="state">The current state of the keys.</param>
     public void UpdateState(Dictionary<KeyCode, bool> state) {
-        foreach (KeyCode code in keyOutlineImages.Keys) {
+        foreach (var code in keyOutlineImages.Keys) {
             // Only change if the state changed
             if (state[code] == keyPrevStates[code]) {
                 continue;
             }
             keyPrevStates[code] = state[code];
 
-            string id = TweenIdForKeyCode(code);
+            var id = TweenIdForKeyCode(code);
             if (DOTween.IsTweening(id)) {
                 DOTween.Kill(id);
             }
 
-            Image bgImage = keyBgImages[code];
-            Image outlineImage = keyOutlineImages[code];
-            Text text = keyTexts[code];
-            Text countText = keyCountTexts[code];
+            var bgImage = keyBgImages[code];
+            var outlineImage = keyOutlineImages[code];
+            var text = keyTexts[code];
+            var countText = keyCountTexts[code];
 
             // Handle key count increment
             if (state[code]) {
                 keyCounts[code]++;
                 countText.text = keyCounts[code] + "";
-                int adjustedFontSize = KEY_COUNT_FONT_SIZE * 4 / countText.text.Length;
+                var adjustedFontSize = KEY_COUNT_FONT_SIZE * 4 / countText.text.Length;
                 countText.fontSize = Mathf.Min(KEY_COUNT_FONT_SIZE, adjustedFontSize);
             }
 
             // Calculate the new color/size
             Color bgColor, outlineColor, textColor;
-            Vector3 scale = new Vector3(1, 1, 1);
+            var scale = new Vector3(1, 1, 1);
             if (state[code]) {
                 bgColor = Profile.PressedBackgroundColor;
                 outlineColor = Profile.PressedOutlineColor;
@@ -355,7 +355,7 @@ internal class KeyViewer : MonoBehaviour {
     /// Clears the current key counts.
     /// </summary>
     public void ClearCounts() {
-        foreach (KeyCode key in keyCounts.Keys.ToList()) {
+        foreach (var key in keyCounts.Keys.ToList()) {
             keyCounts[key] = 0;
             if (keyCountTexts.ContainsKey(key)) {
                 keyCountTexts[key].text = "0";

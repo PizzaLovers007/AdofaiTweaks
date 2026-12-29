@@ -62,7 +62,7 @@ public class KeyViewerTweak : Tweak
             return;
         }
 
-        bool changed = false;
+        var changed = false;
         foreach (KeyCode code in Enum.GetValues(typeof(KeyCode))) {
             // Skip key if not pressed or should be skipped
             if (!Input.GetKeyDown(code) || SKIPPED_KEYS.Contains(code)) {
@@ -88,7 +88,7 @@ public class KeyViewerTweak : Tweak
 
         // Only update keys when not currently replaying
         if (!ReplayInput.IsReplayingInputs) {
-            foreach (KeyCode code in CurrentProfile.ActiveKeys) {
+            foreach (var code in CurrentProfile.ActiveKeys) {
                 keyState[code] = Input.GetKey(code);
             }
         }
@@ -155,7 +155,7 @@ public class KeyViewerTweak : Tweak
 
         // Profile list
         GUILayout.Label(TweakStrings.Get(TranslationKeys.KeyViewer.PROFILES));
-        int selected = Settings.ProfileIndex;
+        var selected = Settings.ProfileIndex;
         if (MoreGUILayout.ToggleList(Settings.Profiles, ref selected, p => p.Name)) {
             Settings.ProfileIndex = selected;
             keyViewer.Profile = Settings.CurrentProfile;
@@ -172,7 +172,7 @@ public class KeyViewerTweak : Tweak
                 GUILayout.Space(8f);
             }
 
-            foreach (KeyCode code in CurrentProfile.ActiveKeys) {
+            foreach (var code in CurrentProfile.ActiveKeys) {
                 GUILayout.Label(code.ToString());
                 GUILayout.Space(8f);
             }
@@ -218,7 +218,7 @@ public class KeyViewerTweak : Tweak
                     TweakStrings.Get(TranslationKeys.KeyViewer.ANIMATE_KEYS));
 
             // Key press total toggle
-            bool newShowTotal =
+            var newShowTotal =
                 GUILayout.Toggle(
                     CurrentProfile.ShowKeyPressTotal,
                     TweakStrings.Get(TranslationKeys.KeyViewer.SHOW_KEY_PRESS_TOTAL));
@@ -228,7 +228,7 @@ public class KeyViewerTweak : Tweak
             }
 
             // Size slider
-            float newSize =
+            var newSize =
                 MoreGUILayout.NamedSlider(
                     TweakStrings.Get(TranslationKeys.KeyViewer.KEY_VIEWER_SIZE),
                     CurrentProfile.KeyViewerSize,
@@ -243,7 +243,7 @@ public class KeyViewerTweak : Tweak
             }
 
             // X position slider
-            float newX =
+            var newX =
                 MoreGUILayout.NamedSlider(
                     TweakStrings.Get(TranslationKeys.KeyViewer.KEY_VIEWER_X_POS),
                     CurrentProfile.KeyViewerXPos,
@@ -259,7 +259,7 @@ public class KeyViewerTweak : Tweak
             }
 
             // Y position slider
-            float newY =
+            var newY =
                 MoreGUILayout.NamedSlider(
                     TweakStrings.Get(TranslationKeys.KeyViewer.KEY_VIEWER_Y_POS),
                     CurrentProfile.KeyViewerYPos,
@@ -447,7 +447,7 @@ public class KeyViewerTweak : Tweak
             Settings.ProfileIndex = 0;
         }
 
-        GameObject keyViewerObj = new GameObject("AdofaiTweaks KeyViewer Persistence Object");
+        var keyViewerObj = new GameObject("AdofaiTweaks KeyViewer Persistence Object");
         Object.DontDestroyOnLoad(keyViewerObj);
         keyViewer = keyViewerObj.AddComponent<KeyViewer>();
         keyViewer.Profile = CurrentProfile;
@@ -466,12 +466,12 @@ public class KeyViewerTweak : Tweak
     }
 
     private void UpdateViewerVisibility() {
-        bool showViewer = true;
+        var showViewer = true;
 
         if (CurrentProfile.ViewerOnlyGameplay
             && scrController.instance
             && scrConductor.instance) {
-            bool playing = !scrController.instance.paused && scrConductor.instance.isGameWorld;
+            var playing = !scrController.instance.paused && scrConductor.instance.isGameWorld;
             showViewer &= playing;
         }
 

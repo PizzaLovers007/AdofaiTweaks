@@ -101,15 +101,15 @@ public class ShadowedText : MonoBehaviour
     /// shadow.
     /// </summary>
     protected void Awake() {
-        Canvas canvas = gameObject.AddComponent<Canvas>();
+        var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        CanvasScaler scaler = gameObject.AddComponent<CanvasScaler>();
+        var scaler = gameObject.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
 
         ContentSizeFitter fitter;
 
-        GameObject shadowObject = new GameObject();
+        var shadowObject = new GameObject();
         fitter = shadowObject.AddComponent<ContentSizeFitter>();
         fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -118,7 +118,7 @@ public class ShadowedText : MonoBehaviour
         shadowText.font = RDString.GetFontDataForLanguage(RDString.language).font;
         shadowText.color = Color.black.WithAlpha(0.4f);
 
-        GameObject mainObject = new GameObject();
+        var mainObject = new GameObject();
         mainObject.transform.SetParent(transform);
         fitter = mainObject.AddComponent<ContentSizeFitter>();
         fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;

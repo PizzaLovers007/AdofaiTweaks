@@ -43,7 +43,7 @@ internal static class DisableEffectsPatches
             if (!Settings.DisableFilter) {
                 return;
             }
-            Dictionary<Filter, MonoBehaviour> filterToComp =
+            var filterToComp =
                 (AdofaiTweaks.ReleaseNumber <= 82
                     ? FilterToCompFieldInfo.GetValue(__instance)
                     : FilterToCompFieldInfo.GetValue(scrVfxPlus.instance))
@@ -54,7 +54,7 @@ internal static class DisableEffectsPatches
                 return;
             }
 
-            foreach (MonoBehaviour behavior in filterToComp.Values) {
+            foreach (var behavior in filterToComp.Values) {
                 behavior.enabled = false;
             }
         }
@@ -124,7 +124,7 @@ internal static class DisableEffectsPatches
             if (Settings.MoveTrackMax > DisableEffectsSettings.MOVE_TRACK_UPPER_BOUND) {
                 return;
             }
-            int index = scrController.instance.currFloor.seqID;
+            var index = scrController.instance.currFloor.seqID;
             origStart = __instance.start;
             origEnd = __instance.end;
             if (origEnd < index + Settings.MoveTrackMax / 2) {

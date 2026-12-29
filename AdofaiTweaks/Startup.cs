@@ -29,8 +29,8 @@ internal static class Startup
     /// <param name="path">The path to the assembly.</param>
     private static void LoadAssembly(string path) {
         // Load other assemblies
-        using FileStream stream = new FileStream(path, FileMode.Open);
-        byte[] data = new byte[stream.Length];
+        using var stream = new FileStream(path, FileMode.Open);
+        var data = new byte[stream.Length];
         stream.Read(data, 0, data.Length);
         AppDomain.CurrentDomain.Load(data);
     }

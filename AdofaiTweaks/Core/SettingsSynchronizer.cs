@@ -40,19 +40,19 @@ internal class SettingsSynchronizer
     /// <param name="modEntry">The UMM mod entry for AdofaiTweaks.</param>
     public void Load(UnityModManager.ModEntry modEntry) {
         tweakSettingsDictionary.Clear();
-        MethodInfo loadMethod =
+        var loadMethod =
             typeof(UnityModManager.ModSettings).GetMethod(
                 nameof(UnityModManager.ModSettings.Load),
                 AccessTools.all,
                 null,
                 new Type[] { typeof(UnityModManager.ModEntry) },
                 null);
-        foreach (Type type in Assembly.GetExecutingAssembly().GetTypes()) {
+        foreach (var type in Assembly.GetExecutingAssembly().GetTypes()) {
             if (!type.IsSubclassOf(typeof(TweakSettings))) {
                 continue;
             }
             modEntry.Logger.Log($"Loading: {type.FullName}");
-            MethodInfo genericLoadMethod = loadMethod.MakeGenericMethod(type);
+            var genericLoadMethod = loadMethod.MakeGenericMethod(type);
             try {
                 tweakSettingsDictionary[type] =
                     (TweakSettings)genericLoadMethod.Invoke(
@@ -60,7 +60,7 @@ internal class SettingsSynchronizer
             } catch (Exception e) {
                 AdofaiTweaks.Logger.Error(
                     $"Failed to read settings for {type.FullName}: {e}.");
-                ConstructorInfo constructor = type.GetConstructor(null);
+                var constructor = type.GetConstructor(null);
                 tweakSettingsDictionary[type] =
                     (TweakSettings)constructor.Invoke(null);
             }
@@ -73,7 +73,7 @@ internal class SettingsSynchronizer
     /// </summary>
     /// <param name="modEntry">The UMM mod entry for AdofaiTweaks.</param>
     public void Save(UnityModManager.ModEntry modEntry) {
-        foreach (Type type in tweakSettingsDictionary.Keys) {
+        foreach (var type in tweakSettingsDictionary.Keys) {
             modEntry.Logger.Log("Saving: " + type.FullName);
             tweakSettingsDictionary[type].Save(modEntry);
         }
@@ -84,7 +84,7 @@ internal class SettingsSynchronizer
     /// the registered types/objects.
     /// </summary>
     public void Sync() {
-        foreach (Type type in registeredObjects.Keys) {
+        foreach (var type in registeredObjects.Keys) {
             ApplySettingsTo(type, registeredObjects[type]);
         }
     }
@@ -174,7 +174,7 @@ internal class SettingsSynchronizer
     }
 
     private void ApplySettingsTo(Type type, object obj = null) {
-        foreach (PropertyInfo prop in type.GetProperties(AccessTools.all)) {
+        foreach (var prop in type.GetProperties(AccessTools.all)) {
             if (prop.GetCustomAttribute<SyncTweakSettingsAttribute>() == null) {
                 continue;
             }

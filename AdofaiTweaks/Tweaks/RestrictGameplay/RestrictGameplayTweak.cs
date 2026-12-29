@@ -121,15 +121,15 @@ internal class RestrictGameplayTweak : Tweak {
 
     /// <inheritdoc/>
     public override void OnEnable() {
-        int numJudgmentTypes = Enum.GetValues(typeof(HitMargin)).Length;
+        var numJudgmentTypes = Enum.GetValues(typeof(HitMargin)).Length;
         if (Settings.RestrictedJudgments == null) {
             Settings.RestrictedJudgments = new bool[numJudgmentTypes];
         } else if (Settings.RestrictedJudgments.Length != numJudgmentTypes) {
             // Judgments were added/removed, migrate to new settings
-            bool[] migratedJudgments = new bool[numJudgmentTypes];
-            int len = Math.Min(numJudgmentTypes, Settings.RestrictedJudgments.Length);
+            var migratedJudgments = new bool[numJudgmentTypes];
+            var len = Math.Min(numJudgmentTypes, Settings.RestrictedJudgments.Length);
 
-            for (int i = 0; i < len; i++) {
+            for (var i = 0; i < len; i++) {
                 migratedJudgments[i] = Settings.RestrictedJudgments[i];
             }
 

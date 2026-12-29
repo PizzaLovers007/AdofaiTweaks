@@ -111,7 +111,7 @@ internal static class PlanetOpacityPatches
     }
 
     private static Color ApplyOpacity(Color color, float opacity) {
-        float alpha = color.a * opacity / 100;
+        var alpha = color.a * opacity / 100;
         return color.WithAlpha(alpha);
     }
 
@@ -127,8 +127,8 @@ internal static class PlanetOpacityPatches
     private static class PlanetRendererSetPlanetColorPatch
     {
         public static void Postfix(PlanetRenderer __instance, Color color) {
-            float opacity = CalculateBodyOpacityPost127(__instance);
-            ParticleSystem.MainModule psmain = __instance.sparks.main;
+            var opacity = CalculateBodyOpacityPost127(__instance);
+            var psmain = __instance.sparks.main;
             psmain.startColor = ApplyOpacity(psmain.startColor.color, opacity);
             SetSpriteColor(__instance, ApplyOpacity(color, opacity));
         }
@@ -138,9 +138,9 @@ internal static class PlanetOpacityPatches
     private static class PlanetRendererSetCoreColorPatch
     {
         public static void Postfix(PlanetRenderer __instance, Color color) {
-            float opacity = CalculateBodyOpacityPost127(__instance);
+            var opacity = CalculateBodyOpacityPost127(__instance);
             __instance.glow.color = ApplyOpacity(__instance.glow.color, opacity);
-            ParticleSystem.MainModule psmain = __instance.coreParticles.main;
+            var psmain = __instance.coreParticles.main;
             psmain.startColor = new ParticleSystem.MinMaxGradient(ApplyOpacity(color, opacity));
             SetParticleSystemColorMethod.Invoke(
                 __instance,
@@ -156,7 +156,7 @@ internal static class PlanetOpacityPatches
     private static class PlanetRendererSetTailColorPatch
     {
         public static void Postfix(PlanetRenderer __instance, Color color) {
-            float opacity = CalculateTailOpacityPost127(__instance);
+            var opacity = CalculateTailOpacityPost127(__instance);
             SetParticleSystemColorMethod.Invoke(
                 __instance,
                 new object[] {
@@ -187,7 +187,7 @@ internal static class PlanetOpacityPatches
     private static class PlanetRendererSetRingColorPatch
     {
         public static void Postfix(PlanetRenderer __instance) {
-            float opacity = CalculateRingOpacityPost127(__instance);
+            var opacity = CalculateRingOpacityPost127(__instance);
             __instance.ringComp.color = ApplyOpacity(__instance.ringComp.color, opacity);
         }
     }
@@ -196,7 +196,7 @@ internal static class PlanetOpacityPatches
     private static class PlanetRendererSetFaceColorPatch
     {
         public static void Postfix(PlanetRenderer __instance) {
-            float opacity = CalculateBodyOpacityPost127(__instance);
+            var opacity = CalculateBodyOpacityPost127(__instance);
             __instance.faceSprite.color = ApplyOpacity(__instance.faceSprite.color, opacity);
         }
     }
@@ -205,7 +205,7 @@ internal static class PlanetOpacityPatches
     private static class PlanetRendererDisableCustomColorPatch
     {
         public static void Postfix(PlanetRenderer __instance) {
-            float opacity = CalculateBodyOpacityPost127(__instance);
+            var opacity = CalculateBodyOpacityPost127(__instance);
             SetSpriteColor(__instance, ApplyOpacity(Color.white, opacity));
         }
     }
@@ -217,9 +217,9 @@ internal static class PlanetOpacityPatches
             if (!on) {
                 return;
             }
-            float bodyAlpha = CalculateBodyOpacityPost127(__instance) / 100;
-            float tailAlpha = CalculateTailOpacityPost127(__instance) / 100;
-            float ringAlpha = CalculateRingOpacityPost127(__instance) / 100;
+            var bodyAlpha = CalculateBodyOpacityPost127(__instance) / 100;
+            var tailAlpha = CalculateTailOpacityPost127(__instance) / 100;
+            var ringAlpha = CalculateRingOpacityPost127(__instance) / 100;
             ParticleSystem.MainModule psmain;
             psmain = __instance.tailParticles.main;
             psmain.startColor = psmain.startColor.color.WithAlpha(tailAlpha);
@@ -241,8 +241,8 @@ internal static class PlanetOpacityPatches
     {
         public static void Postfix(PlanetRenderer __instance) {
             if (__instance.rainbow && __instance.ring != null) {
-                Color color = Color.HSVToRGB(PlanetRenderer.rainbowHue, 1f, 1f);
-                float opacity = CalculateBodyOpacityPost127(__instance);
+                var color = Color.HSVToRGB(PlanetRenderer.rainbowHue, 1f, 1f);
+                var opacity = CalculateBodyOpacityPost127(__instance);
                 SetSpriteColor(__instance, ApplyOpacity(color, opacity));
             }
         }
@@ -255,7 +255,7 @@ internal static class PlanetOpacityPatches
     private static class SwitchToOverseerPost114
     {
         public static void Postfix(scrPlanet __instance) {
-            float opacity = CalculateBodyOpacityPre128(__instance);
+            var opacity = CalculateBodyOpacityPre128(__instance);
             SetSpriteColor(__instance, ApplyOpacity(GetSpriteColor(__instance), opacity));
         }
     }
@@ -267,7 +267,7 @@ internal static class PlanetOpacityPatches
     private static class SwitchToOverseerPost127
     {
         public static void Postfix(PlanetRenderer __instance) {
-            float opacity = CalculateBodyOpacityPost127(__instance);
+            var opacity = CalculateBodyOpacityPost127(__instance);
             SetSpriteColor(__instance, ApplyOpacity(GetSpriteColor(__instance), opacity));
         }
     }

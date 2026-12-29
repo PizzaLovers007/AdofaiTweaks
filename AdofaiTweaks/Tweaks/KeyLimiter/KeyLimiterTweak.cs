@@ -123,7 +123,7 @@ public class KeyLimiterTweak : Tweak
                     GUILayout.Space(8f);
                 }
             } else {
-                foreach (KeyCode code in Settings.ActiveKeys) {
+                foreach (var code in Settings.ActiveKeys) {
                     GUILayout.Label(code.ToString());
                     GUILayout.Space(8f);
                 }

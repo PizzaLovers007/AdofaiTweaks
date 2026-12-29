@@ -158,7 +158,7 @@ internal static class RestrictGameplayPatches
 
             if (shouldInstantRestart) {
                 // Force instantExplode fast fail even if no-fail is on
-                bool origNoFail = Controller.noFail;
+                var origNoFail = Controller.noFail;
                 Controller.noFail = false;
                 Controller.instantExplode = true;
                 Controller.FailAction(hitbox: true);

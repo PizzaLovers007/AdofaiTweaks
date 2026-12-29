@@ -66,7 +66,7 @@ public static class ReplayInput
 
     private static void ResetKeys() {
         if (KeyState != null) {
-            foreach (KeyCode code in KeyState.Keys.ToList()) {
+            foreach (var code in KeyState.Keys.ToList()) {
                 KeyState[code] = false;
             }
         }

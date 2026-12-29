@@ -50,12 +50,12 @@ public static class MoreGUILayout
     /// <param name="color">The color to set the sliders to.</param>
     /// <returns>The resulting color from any changed sliders.</returns>
     public static Color ColorRgbSliders(Color color) {
-        float oldR = Mathf.Round(color.r * 255);
-        float oldG = Mathf.Round(color.g * 255);
-        float oldB = Mathf.Round(color.b * 255);
-        float newR = NamedSlider("R:", oldR, 0, 255, 300f, 1, 40f);
-        float newG = NamedSlider("G:", oldG, 0, 255, 300f, 1, 40f);
-        float newB = NamedSlider("B:", oldB, 0, 255, 300f, 1, 40f);
+        var oldR = Mathf.Round(color.r * 255);
+        var oldG = Mathf.Round(color.g * 255);
+        var oldB = Mathf.Round(color.b * 255);
+        var newR = NamedSlider("R:", oldR, 0, 255, 300f, 1, 40f);
+        var newG = NamedSlider("G:", oldG, 0, 255, 300f, 1, 40f);
+        var newB = NamedSlider("B:", oldB, 0, 255, 300f, 1, 40f);
         if (oldR != newR || oldG != newG || oldB != newB) {
             return new Color(newR / 255, newG / 255, newB / 255);
         }
@@ -68,14 +68,14 @@ public static class MoreGUILayout
     /// <param name="color">The color to set the sliders to.</param>
     /// <returns>The resulting color from any changed sliders.</returns>
     public static Color ColorRgbaSliders(Color color) {
-        float oldR = Mathf.Round(color.r * 255);
-        float oldG = Mathf.Round(color.g * 255);
-        float oldB = Mathf.Round(color.b * 255);
-        float oldA = Mathf.Round(color.a * 255);
-        float newR = NamedSlider("R:", oldR, 0, 255, 300f, 1, 40f);
-        float newG = NamedSlider("G:", oldG, 0, 255, 300f, 1, 40f);
-        float newB = NamedSlider("B:", oldB, 0, 255, 300f, 1, 40f);
-        float newA = NamedSlider("A:", oldA, 0, 255, 300f, 1, 40f);
+        var oldR = Mathf.Round(color.r * 255);
+        var oldG = Mathf.Round(color.g * 255);
+        var oldB = Mathf.Round(color.b * 255);
+        var oldA = Mathf.Round(color.a * 255);
+        var newR = NamedSlider("R:", oldR, 0, 255, 300f, 1, 40f);
+        var newG = NamedSlider("G:", oldG, 0, 255, 300f, 1, 40f);
+        var newB = NamedSlider("B:", oldB, 0, 255, 300f, 1, 40f);
+        var newA = NamedSlider("A:", oldA, 0, 255, 300f, 1, 40f);
         if (oldR != newR || oldG != newG || oldB != newB || oldA != newA) {
             return new Color(newR / 255, newG / 255, newB / 255, newA / 255);
         }
@@ -92,12 +92,12 @@ public static class MoreGUILayout
     /// The resulting colors pair from any changed sliders.
     /// </returns>
     public static (Color, Color) ColorRgbSlidersPair(Color color1, Color color2) {
-        float oldR1 = Mathf.Round(color1.r * 255);
-        float oldG1 = Mathf.Round(color1.g * 255);
-        float oldB1 = Mathf.Round(color1.b * 255);
-        float oldR2 = Mathf.Round(color2.r * 255);
-        float oldG2 = Mathf.Round(color2.g * 255);
-        float oldB2 = Mathf.Round(color2.b * 255);
+        var oldR1 = Mathf.Round(color1.r * 255);
+        var oldG1 = Mathf.Round(color1.g * 255);
+        var oldB1 = Mathf.Round(color1.b * 255);
+        var oldR2 = Mathf.Round(color2.r * 255);
+        var oldG2 = Mathf.Round(color2.g * 255);
+        var oldB2 = Mathf.Round(color2.b * 255);
         var (newR1, newR2) = NamedSliderPair("R:", "R:", oldR1, oldR2, 0, 255, 300f, 1, 40f);
         var (newG1, newG2) = NamedSliderPair("G:", "G:", oldG1, oldG2, 0, 255, 300f, 1, 40f);
         var (newB1, newB2) = NamedSliderPair("B:", "B:", oldB1, oldB2, 0, 255, 300f, 1, 40f);
@@ -120,14 +120,14 @@ public static class MoreGUILayout
     /// The resulting colors pair from any changed sliders.
     /// </returns>
     public static (Color, Color) ColorRgbaSlidersPair(Color color1, Color color2) {
-        float oldR1 = Mathf.Round(color1.r * 255);
-        float oldG1 = Mathf.Round(color1.g * 255);
-        float oldB1 = Mathf.Round(color1.b * 255);
-        float oldA1 = Mathf.Round(color1.a * 255);
-        float oldR2 = Mathf.Round(color2.r * 255);
-        float oldG2 = Mathf.Round(color2.g * 255);
-        float oldB2 = Mathf.Round(color2.b * 255);
-        float oldA2 = Mathf.Round(color2.a * 255);
+        var oldR1 = Mathf.Round(color1.r * 255);
+        var oldG1 = Mathf.Round(color1.g * 255);
+        var oldB1 = Mathf.Round(color1.b * 255);
+        var oldA1 = Mathf.Round(color1.a * 255);
+        var oldR2 = Mathf.Round(color2.r * 255);
+        var oldG2 = Mathf.Round(color2.g * 255);
+        var oldB2 = Mathf.Round(color2.b * 255);
+        var oldA2 = Mathf.Round(color2.a * 255);
         var (newR1, newR2) = NamedSliderPair("R:", "R:", oldR1, oldR2, 0, 255, 300f, 1, 40f);
         var (newG1, newG2) = NamedSliderPair("G:", "G:", oldG1, oldG2, 0, 255, 300f, 1, 40f);
         var (newB1, newB2) = NamedSliderPair("B:", "B:", oldB1, oldB2, 0, 255, 300f, 1, 40f);
@@ -173,7 +173,7 @@ public static class MoreGUILayout
         float labelWidth = 0,
         string valueFormat = "{0}") {
         using (new GUILayout.HorizontalScope()) {
-            float newValue =
+            var newValue =
                 NamedSliderContent(
                     name,
                     value,
@@ -229,7 +229,7 @@ public static class MoreGUILayout
         float labelWidth = 0,
         string valueFormat = "{0}") {
         using (new GUILayout.HorizontalScope()) {
-            float newValue1 =
+            var newValue1 =
                 NamedSliderContent(
                     name1,
                     value1,
@@ -239,7 +239,7 @@ public static class MoreGUILayout
                     roundNearest,
                     labelWidth,
                     valueFormat);
-            float newValue2 =
+            var newValue2 =
                 NamedSliderContent(
                     name2,
                     value2,
@@ -268,7 +268,7 @@ public static class MoreGUILayout
         } else {
             GUILayout.Label(name, GUILayout.Width(labelWidth));
         }
-        float newValue =
+        var newValue =
             GUILayout.HorizontalSlider(
                 value, leftValue, rightValue, GUILayout.Width(sliderWidth));
         if (roundNearest != 0) {
@@ -299,7 +299,7 @@ public static class MoreGUILayout
         float fieldWidth,
         float labelWidth = 0) {
         using (new GUILayout.HorizontalScope()) {
-            string newValue = NamedTextFieldContent(name, value, fieldWidth, labelWidth);
+            var newValue = NamedTextFieldContent(name, value, fieldWidth, labelWidth);
             return newValue;
         }
     }
@@ -332,8 +332,8 @@ public static class MoreGUILayout
         float fieldWidth,
         float labelWidth = 0) {
         using (new GUILayout.HorizontalScope()) {
-            string newValue1 = NamedTextFieldContent(name1, value1, fieldWidth, labelWidth);
-            string newValue2 = NamedTextFieldContent(name2, value2, fieldWidth, labelWidth);
+            var newValue1 = NamedTextFieldContent(name1, value1, fieldWidth, labelWidth);
+            var newValue2 = NamedTextFieldContent(name2, value2, fieldWidth, labelWidth);
             return (newValue1, newValue2);
         }
     }
@@ -349,7 +349,7 @@ public static class MoreGUILayout
         } else {
             GUILayout.Label(name, GUILayout.Width(labelWidth));
         }
-        string newValue = GUILayout.TextField(value, GUILayout.Width(fieldWidth));
+        var newValue = GUILayout.TextField(value, GUILayout.Width(fieldWidth));
         GUILayout.FlexibleSpace();
         return newValue;
     }
@@ -401,12 +401,12 @@ public static class MoreGUILayout
     /// </param>
     /// <returns><c>true</c> if the selected item changed.</returns>
     public static bool ToggleList<T>(List<T> list, ref int selectedIndex, Func<T, string> nameFunc) {
-        bool changed = false;
+        var changed = false;
         int moveUp = -1, moveDown = -1;
 
-        for (int i = 0; i < list.Count; i++) {
-            T curr = list[i];
-            string name = nameFunc.Invoke(curr);
+        for (var i = 0; i < list.Count; i++) {
+            var curr = list[i];
+            var name = nameFunc.Invoke(curr);
 
             // Move up/down
             using (new GUILayout.HorizontalScope())
