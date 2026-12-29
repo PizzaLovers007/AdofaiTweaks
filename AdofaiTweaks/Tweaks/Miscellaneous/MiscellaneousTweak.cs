@@ -54,6 +54,7 @@ public class MiscellaneousTweak : Tweak
                 TweakStrings.Get(TranslationKeys.Miscellaneous.SET_HITSOUND_VOLUME))) {
             using (new MoreGUILayout.IndentScope()) {
                 // Hitsound volume slider
+                // ReSharper disable once CompareOfFloatsByEqualityOperator
                 bool valueChanged = Settings.HitsoundVolumeScale == (
                     Settings.HitsoundVolumeScale =
                         Mathf.Min(

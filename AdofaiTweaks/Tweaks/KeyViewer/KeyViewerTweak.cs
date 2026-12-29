@@ -235,6 +235,7 @@ public class KeyViewerTweak : Tweak
                     200f,
                     300f,
                     roundNearest: 1f);
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
             if (newSize != CurrentProfile.KeyViewerSize) {
                 CurrentProfile.KeyViewerSize = newSize;
                 keyViewer.UpdateLayout();
@@ -250,6 +251,7 @@ public class KeyViewerTweak : Tweak
                     300f,
                     roundNearest: 0.01f,
                     valueFormat: "{0:0.##}");
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
             if (newX != CurrentProfile.KeyViewerXPos) {
                 CurrentProfile.KeyViewerXPos = newX;
                 keyViewer.UpdateLayout();
@@ -265,6 +267,7 @@ public class KeyViewerTweak : Tweak
                     300f,
                     roundNearest: 0.01f,
                     valueFormat: "{0:0.##}");
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
             if (newY != CurrentProfile.KeyViewerYPos) {
                 CurrentProfile.KeyViewerYPos = newY;
                 keyViewer.UpdateLayout();

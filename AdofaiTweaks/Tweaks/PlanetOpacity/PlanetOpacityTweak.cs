@@ -144,6 +144,7 @@ public class PlanetOpacityTweak : Tweak
                     roundNearest: 1,
                     labelWidth: 80f,
                     valueFormat: "{0}%");
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
             if (newOpacity1 != Settings.PlanetOpacity3.Body) {
                 Settings.PlanetOpacity3.Body = newOpacity1;
                 UpdatePlanetColors();
@@ -159,6 +160,7 @@ public class PlanetOpacityTweak : Tweak
                     roundNearest: 1,
                     labelWidth: 80f,
                     valueFormat: "{0}%");
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
             if (newOpacity1 != Settings.PlanetOpacity3.Tail) {
                 Settings.PlanetOpacity3.Tail = newOpacity1;
                 UpdatePlanetColors();
@@ -174,6 +176,7 @@ public class PlanetOpacityTweak : Tweak
                     roundNearest: 1,
                     labelWidth: 80f,
                     valueFormat: "{0}%");
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
             if (newOpacity1 != Settings.PlanetOpacity3.Ring) {
                 Settings.PlanetOpacity3.Ring = newOpacity1;
                 UpdatePlanetColors();
