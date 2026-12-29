@@ -60,6 +60,17 @@ internal static class HideUiElementsPatches
         }
     }
 
+    [HarmonyPatch(typeof(scrUIController), "ShowDifficultyContainer")]
+    private static class HideTimingTargetOnRetryPatch
+    {
+        public static void Postfix(scrUIController __instance) {
+            if (SelectedProfile.HideEverything || SelectedProfile.HideTimingTarget) {
+                __instance.difficultyContainer.gameObject.SetActive(false);
+                __instance.difficultyFadeContainer.gameObject.SetActive(false);
+            }
+        }
+    }
+
     private static class HideResultTextAndFlashPatches
     {
         private static bool shouldIgnoreFlashOnce;
