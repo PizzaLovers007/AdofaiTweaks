@@ -188,8 +188,6 @@
     <Compile Include="Tweaks\HideUiElements\HideUiElementsPatches.cs" />
     <Compile Include="Tweaks\HideUiElements\HideUiElementsSettings.cs" />
     <Compile Include="Tweaks\HideUiElements\HideUiElementsTweak.cs" />
-    <Compile Include="Tweaks\KeyLimiter\KeyLimiterPatches.cs" />
-    <Compile Include="Tweaks\KeyLimiter\KeyLimiterSettings.cs" />
     <Compile Include="Tweaks\PlanetColor\PlanetColor.cs" />
     <Compile Include="Tweaks\PlanetColor\PlanetComponentColor.cs" />
     <Compile Include="Tweaks\PlanetColor\PlanetColorType.cs" />
@@ -198,7 +196,6 @@
     <Compile Include="Tweaks\PlanetColor\PlanetColorTweak.cs" />
     <Compile Include="Tweaks\PlanetOpacity\PlanetOpacityProfile.cs" />
     <Compile Include="Tweaks\PlanetOpacity\PlanetOpacityPatches.cs" />
-    <Compile Include="Tweaks\KeyLimiter\KeyLimiterTweak.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Core\Tweak.cs" />

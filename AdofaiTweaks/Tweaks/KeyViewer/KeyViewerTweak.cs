@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using AdofaiTweaks.Core;
 using AdofaiTweaks.Core.Attributes;
 using AdofaiTweaks.Strings;
-using AdofaiTweaks.Tweaks.KeyLimiter;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -42,9 +41,6 @@ public class KeyViewerTweak : Tweak
 
     [SyncTweakSettings]
     private KeyViewerSettings Settings { get; set; }
-
-    [SyncTweakSettings]
-    private KeyLimiterSettings LimiterSettings { get; set; }
 
     private KeyViewerProfile CurrentProfile { get => Settings.CurrentProfile; }
 

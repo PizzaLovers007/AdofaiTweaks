@@ -14,7 +14,6 @@ internal static class KeyViewerPatches
     [HarmonyPatch(typeof(RDInputType_Keyboard), "Main")]
     private static class KeyboardMainPatch
     {
-        [HarmonyBefore("adofai_tweaks.key_limiter")]
         public static bool Prefix(ref int __result, ButtonState state) {
             if (!Settings.IsListening) {
                 return true;
@@ -28,7 +27,6 @@ internal static class KeyViewerPatches
     [HarmonyPatch(typeof(RDInputType_AsyncKeyboard), "Main")]
     private static class AsyncKeyboardMainPatch
     {
-        [HarmonyBefore("adofai_tweaks.key_limiter")]
         public static bool Prefix(ref int __result, ButtonState state) {
             if (!Settings.IsListening) {
                 return true;
