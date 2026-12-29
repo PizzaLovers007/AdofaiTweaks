@@ -96,7 +96,7 @@ internal class EditorTweaksTweak : Tweak
                     var events = new LevelEvent[editor.selectedFloors.Count];
                     for (var i = 0; i < events.Length; i++) {
                         var floor = editor.selectedFloors[i];
-                        const double anglePrecision = 1.0E-6;
+                        // const double anglePrecision = 1.0E-6;
 
                         var e = new LevelEvent(-1, LevelEventType.AddObject)
                         {
@@ -121,7 +121,6 @@ internal class EditorTweaksTweak : Tweak
                         // e["trackGlowEnabled"] = floor.;
                         // e["trackGlowColor"] = floor.;
                         // e["trackIconOutlines"] = floor.;
-
                         events[i] = e;
                     }
 

@@ -62,8 +62,8 @@ public class MiscellaneousTweak : Tweak
                                 TweakStrings.Get(TranslationKeys.Miscellaneous.CURRENT_HITSOUND_VOLUME),
                                 Settings.HitsoundVolumeScale * 100,
                                 0,
-                                100f,
-                                200f,
+                                100,
+                                200,
                                 roundNearest: 1f,
                                 valueFormat: "{0:0.#}%") / 100, 1));
 

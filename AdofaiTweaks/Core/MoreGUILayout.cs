@@ -15,7 +15,7 @@ public static class MoreGUILayout
     /// Begins an indented section with a given indentation size.
     /// </summary>
     /// <param name="indentSize">The size of the indentation.</param>
-    public static void BeginIndent(float indentSize = DefaultIndentSize) {
+    private static void BeginIndent(float indentSize = DefaultIndentSize) {
         GUILayout.BeginHorizontal();
         GUILayout.Space(indentSize);
         GUILayout.BeginVertical();
@@ -24,7 +24,7 @@ public static class MoreGUILayout
     /// <summary>
     /// Ends an indented section.
     /// </summary>
-    public static void EndIndent() {
+    private static void EndIndent() {
         GUILayout.EndVertical();
         GUILayout.EndHorizontal();
     }
@@ -403,6 +403,7 @@ public static class MoreGUILayout
     public static bool ToggleList<T>(List<T> list, ref int selectedIndex, Func<T, string> nameFunc) {
         bool changed = false;
         int moveUp = -1, moveDown = -1;
+
         for (int i = 0; i < list.Count; i++) {
             T curr = list[i];
             string name = nameFunc.Invoke(curr);
@@ -412,18 +413,21 @@ public static class MoreGUILayout
             {
                 using (new GUILayout.HorizontalScope())
                 {
-                    if (GUILayout.Button("▲") && i > 0) {
+                    if (GUILayout.Button("▲") && i > 0)
+                    {
                         moveUp = i;
                     }
 
-                    if (GUILayout.Button("▼") && i < list.Count - 1) {
+                    if (GUILayout.Button("▼") && i < list.Count - 1)
+                    {
                         moveDown = i;
                     }
                 }
 
                 GUILayout.Space(8f);
 
-                if (GUILayout.Toggle(selectedIndex == i, name) && selectedIndex != i) {
+                if (GUILayout.Toggle(selectedIndex == i, name) && selectedIndex != i)
+                {
                     selectedIndex = i;
                     changed = true;
                 }

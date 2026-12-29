@@ -28,8 +28,8 @@ public class DisableEffectsTweak : Tweak
     [SyncTweakSettings]
     private DisableEffectsSettings Settings { get; set; }
 
-    private IDictionary<Filter, bool> FilterExcludeDict;
-    private bool DisplayList;
+    private IDictionary<Filter, bool> _filterExcludeDict;
+    private bool _displayList;
 
     private Vector2 _scrollPosition;
 
@@ -46,12 +46,12 @@ public class DisableEffectsTweak : Tweak
                         RDString.GetEnumValue(Filter.Arcade)))) {
                 // Exclude specific filter from being disabled
                 if (GUILayout.Button(TweakStrings.Get(TranslationKeys.DisableEffects.EXCLUDE_FILTER_LIST, Settings.FilterExcludeList.Count))) {
-                    DisplayList = !DisplayList;
+                    _displayList = !_displayList;
                 }
             }
         }
 
-        if (Settings.DisableFilter && DisplayList) {
+        if (Settings.DisableFilter && _displayList) {
             GUILayout.Space(10f);
             GUILayout.Label(TweakStrings.Get(TranslationKeys.DisableEffects.EXCLUDE_FILTER_START_LIST));
 
@@ -62,9 +62,9 @@ public class DisableEffectsTweak : Tweak
                     _scrollPosition = scroll.scrollPosition;
 
                     foreach (Filter f in Enum.GetValues(typeof(Filter))) {
-                        bool flag = GUILayout.Toggle(FilterExcludeDict[f], RDString.GetEnumValue(f));
-                        if (FilterExcludeDict[f] != flag) {
-                            FilterExcludeDict[f] = flag;
+                        bool flag = GUILayout.Toggle(_filterExcludeDict[f], RDString.GetEnumValue(f));
+                        if (_filterExcludeDict[f] != flag) {
+                            _filterExcludeDict[f] = flag;
                             UpdateExcludeList();
                         }
                     }
@@ -117,16 +117,16 @@ public class DisableEffectsTweak : Tweak
 
     /// <inheritdoc/>
     public override void OnEnable() {
-        FilterExcludeDict = new Dictionary<Filter, bool>();
+        _filterExcludeDict = new Dictionary<Filter, bool>();
 
         foreach (Filter f in Enum.GetValues(typeof(Filter))) {
-            FilterExcludeDict.Add(f, Settings.FilterExcludeList.Contains(f));
+            _filterExcludeDict.Add(f, Settings.FilterExcludeList.Contains(f));
         }
     }
 
     private void UpdateExcludeList() {
         Settings.FilterExcludeList = [
-            .. FilterExcludeDict
+            .. _filterExcludeDict
                 .Where(p => p.Value)
                 .Select(p => p.Key)
         ];

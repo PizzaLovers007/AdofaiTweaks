@@ -124,6 +124,7 @@ public class KeyViewerTweak : Tweak
                 Settings.CurrentProfile.Name += "Profile " + Settings.Profiles.Count;
                 keyViewer.Profile = Settings.CurrentProfile;
             }
+
             if (GUILayout.Button(
                     TweakStrings.Get(TranslationKeys.KeyViewer.DUPLICATE))) {
                 Settings.Profiles.Add(Settings.CurrentProfile.Copy());
@@ -466,12 +467,14 @@ public class KeyViewerTweak : Tweak
 
     private void UpdateViewerVisibility() {
         bool showViewer = true;
+
         if (CurrentProfile.ViewerOnlyGameplay
             && scrController.instance
             && scrConductor.instance) {
             bool playing = !scrController.instance.paused && scrConductor.instance.isGameWorld;
             showViewer &= playing;
         }
+
         if (showViewer != keyViewer.gameObject.activeSelf) {
             keyViewer.gameObject.SetActive(showViewer);
         }

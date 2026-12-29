@@ -128,9 +128,11 @@ internal class RestrictGameplayTweak : Tweak {
             // Judgments were added/removed, migrate to new settings
             bool[] migratedJudgments = new bool[numJudgmentTypes];
             int len = Math.Min(numJudgmentTypes, Settings.RestrictedJudgments.Length);
+
             for (int i = 0; i < len; i++) {
                 migratedJudgments[i] = Settings.RestrictedJudgments[i];
             }
+
             Settings.RestrictedJudgments = migratedJudgments;
         }
     }

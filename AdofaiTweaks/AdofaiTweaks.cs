@@ -174,9 +174,11 @@ public static class AdofaiTweaks
             GUI.skin.textField.fontSize = 15;
             GUI.skin.toggle.fontSize = 15;
         }
+
         GUI.skin.toggle = new GUIStyle(GUI.skin.toggle) {
             margin = new RectOffset(0, 4, 6, 6),
         };
+
         GUI.skin.label.wordWrap = false;
 
         GUILayout.Space(4);
