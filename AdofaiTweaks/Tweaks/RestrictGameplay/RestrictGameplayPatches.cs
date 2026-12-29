@@ -50,25 +50,25 @@ internal static class RestrictGameplayPatches
     private static bool hideMarginText;
     private static bool shouldFailPlayer;
     private static bool shouldInstantRestart;
+    private static bool hittingFromGameplay;
 
     private static scrController Controller => scrController.instance;
 
     [UsedImplicitly]
     [TweakPatch(
         "RestrictGameplay.IsValidHitWithRestrictions",
-        "scrMisc",
-        "IsValidHit")]
+        "HitMarginHelper",
+        "IsCounted")]
     private static class IsValidHitWithRestrictionsPatch
     {
         [UsedImplicitly]
-        public static void Postfix(ref bool __result, HitMargin margin) {
-            // Not in gameplay
-            if (!Controller.gameworld)
-            {
+        public static void Postfix(ref bool __result, HitMargin hitMargin) {
+            // Not in gameplay or not a real hit
+            if (!Controller.gameworld || !hittingFromGameplay) {
                 return;
             }
 
-            var restrictJudgment = (CheckJudgment(margin), FailReason.Judgment);
+            var restrictJudgment = (CheckJudgment(hitMargin), FailReason.Judgment);
             var restrictAverageAngle = (CheckAverageAngle(), FailReason.AverageAngle);
 
             var (restrictAction, failReason) = SelectRestrictAction(restrictJudgment, restrictAverageAngle);
@@ -80,7 +80,7 @@ internal static class RestrictGameplayPatches
 
             switch (restrictAction) {
                 case RestrictGameplayAction.KillPlayer:
-                    latestHitMargin = margin;
+                    latestHitMargin = hitMargin;
                     shouldFailPlayer = true;
                     failActionInvokeReason = failReason;
                     break;
@@ -147,13 +147,19 @@ internal static class RestrictGameplayPatches
         "RestrictGameplay.SwitchChosenInstantRestartTrigger",
         "scrPlanet",
         "SwitchChosen")]
-    private static class SwitchChosenInstantRestartTriggerPatch
-    {
+    private static class SwitchChosenInstantRestartTriggerPatch {
+        public static void Prefix(scrPlanet __instance) {
+            hittingFromGameplay = !__instance.player.midspinInfiniteMargin;
+        }
+
         [UsedImplicitly]
         public static void Postfix() {
+            hittingFromGameplay = false;
+
             if (!shouldFailPlayer) {
                 return;
             }
+
             shouldFailPlayer = false;
 
             if (shouldInstantRestart) {
@@ -161,12 +167,12 @@ internal static class RestrictGameplayPatches
                 var origNoFail = Controller.noFail;
                 Controller.noFail = false;
                 Controller.instantExplode = true;
-                Controller.FailAction(hitbox: true);
+                Controller.FailAction(hitbox: true, failMessage: failActionInvokeReason.GetCustomFailActionMessage());
                 Controller.planetarySystem.Die(PlanetarySystem.DeathAnimation.Explode, Controller.Fail2Action);
                 Controller.noFail = origNoFail;
             } else {
                 // Fail with an "overload", text is changed later
-                Controller.FailAction(hitbox: true);
+                Controller.FailAction(hitbox: true, failMessage: failActionInvokeReason.GetCustomFailActionMessage());
                 Controller.planetarySystem.Die(PlanetarySystem.DeathAnimation.CrumbleAndExplode, Controller.Fail2Action);
             }
         }
@@ -194,23 +200,6 @@ internal static class RestrictGameplayPatches
                 __instance.Restart();
             }
             return false;
-        }
-    }
-
-    [UsedImplicitly]
-    [TweakPatch(
-        "RestrictGameplay.CountdownShowOverload",
-        "scrCountdown",
-        "ShowOverload")]
-    private static class CountdownShowOverloadPatch
-    {
-        [UsedImplicitly]
-        public static void Postfix(scrCountdown __instance, Text ___text) {
-            AdofaiTweaks.Logger.Log("ShowOverload!");
-            if (failActionInvokeReason != FailReason.None) {
-                failActionInvokeReason = FailReason.None;
-                ___text.text = failActionInvokeReason.GetCustomFailActionMessage();
-            }
         }
     }
 
