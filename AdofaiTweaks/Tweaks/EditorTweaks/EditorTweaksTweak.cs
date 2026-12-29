@@ -98,12 +98,14 @@ internal class EditorTweaksTweak : Tweak
                         var floor = editor.selectedFloors[i];
                         const double anglePrecision = 1.0E-6;
 
-                        var e = new LevelEvent(-1, LevelEventType.AddObject);
-                        e["position"] = floor.transform.position.xy() / 1.5f;
-                        e["trackType"] = floor.midSpin ? FloorDecorationType.Midspin : FloorDecorationType.Normal;
-                        e["trackAngle"] = Mathf.Rad2Deg * Math.Abs(floor.exitangle - floor.entryangle);
-                        e["rotation"] = (float)((floor.exitangle - Math.PI * 1.5) * Mathf.Rad2Deg * (floor.exitangle < floor.entryangle ? -1 : 1));
-                        e["scale"] = floor.transform.localScale.xy() * 100;
+                        var e = new LevelEvent(-1, LevelEventType.AddObject)
+                        {
+                            ["position"] = floor.transform.position.xy() / 1.5f,
+                            ["trackType"] = floor.midSpin ? FloorDecorationType.Midspin : FloorDecorationType.Normal,
+                            ["trackAngle"] = Mathf.Rad2Deg * Math.Abs(floor.exitangle - floor.entryangle),
+                            ["rotation"] = (float)((floor.exitangle - Math.PI * 1.5) * Mathf.Rad2Deg * (floor.exitangle < floor.entryangle ? -1 : 1)),
+                            ["scale"] = floor.transform.localScale.xy() * 100,
+                        };
                         // e["trackColorType"] = floor.;
                         // e["trackColor"] = floor.;
                         // e["secondaryTrackColor"] = floor.;

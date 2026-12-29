@@ -5,6 +5,7 @@ using AdofaiTweaks.Core.Attributes;
 using AdofaiTweaks.Strings;
 using AdofaiTweaks.Tweaks.KeyLimiter;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace AdofaiTweaks.Tweaks.KeyViewer;
 
@@ -436,14 +437,14 @@ public class KeyViewerTweak : Tweak
     /// <inheritdoc/>
     public override void OnEnable() {
         if (Settings.Profiles.Count == 0) {
-            Settings.Profiles.Add(new KeyViewerProfile() { Name = "Default Profile" });
+            Settings.Profiles.Add(new KeyViewerProfile { Name = "Default Profile" });
         }
         if (Settings.ProfileIndex < 0 || Settings.ProfileIndex >= Settings.Profiles.Count) {
             Settings.ProfileIndex = 0;
         }
 
-        GameObject keyViewerObj = new GameObject();
-        GameObject.DontDestroyOnLoad(keyViewerObj);
+        GameObject keyViewerObj = new GameObject("AdofaiTweaks KeyViewer Persistence Object");
+        Object.DontDestroyOnLoad(keyViewerObj);
         keyViewer = keyViewerObj.AddComponent<KeyViewer>();
         keyViewer.Profile = CurrentProfile;
         ReplayInput.KeyViewer = keyViewer;
@@ -456,7 +457,7 @@ public class KeyViewerTweak : Tweak
 
     /// <inheritdoc/>
     public override void OnDisable() {
-        GameObject.Destroy(keyViewer.gameObject);
+        Object.Destroy(keyViewer.gameObject);
         ReplayInput.KeyViewer = null;
     }
 

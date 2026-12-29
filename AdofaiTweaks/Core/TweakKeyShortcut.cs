@@ -98,15 +98,12 @@ public class TweakKeyShortcut
                 GUILayout.Space(8f);
             }
 
-            // Control
             PressCtrl = GUILayout.Toggle(PressCtrl, "Control");
             GUILayout.Label(" + ");
 
-            // Shift
             PressShift = GUILayout.Toggle(PressShift, "Shift");
             GUILayout.Label(" + ");
 
-            // Alt
             PressAlt = GUILayout.Toggle(PressAlt, "Alt");
             GUILayout.Label(" + ");
 

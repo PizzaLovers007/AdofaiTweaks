@@ -125,10 +125,10 @@ public class DisableEffectsTweak : Tweak
     }
 
     private void UpdateExcludeList() {
-        List<Filter> result = new List<Filter>();
-        foreach (KeyValuePair<Filter, bool> p in FilterExcludeDict.Where(p => p.Value)) {
-            result.Add(p.Key);
-        }
-        Settings.FilterExcludeList = result;
+        Settings.FilterExcludeList = [
+            .. FilterExcludeDict
+                .Where(p => p.Value)
+                .Select(p => p.Key)
+        ];
     }
 }
