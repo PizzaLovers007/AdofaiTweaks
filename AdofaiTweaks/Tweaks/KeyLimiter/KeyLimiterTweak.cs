@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using AdofaiTweaks.Core;
@@ -53,7 +53,7 @@ public class KeyLimiterTweak : Tweak
             return;
         }
 
-        if (SkyHookManager.Instance?.isHookActive ?? false) {
+        if (AsyncInputManager.isActive) {
             foreach (var key in SkyHookUtils.GetKeysDownThisFrame()) {
                 // Register/unregister the key
                 if (Settings.ActiveAsyncKeys.Contains(key)) {
@@ -91,14 +91,14 @@ public class KeyLimiterTweak : Tweak
     }
 
     private void DrawKeyRegisterSettingsGUI() {
-        var hookIsActive = SkyHookManager.Instance?.isHookActive ?? false;
+        var hookIsActive = AsyncInputManager.isActive;
 
         // Input type header
         GUILayout.Label(TweakStrings.Get(
             TranslationKeys.KeyLimiter.SELECTED_INPUT_SYSTEM,
-            hookIsActive ?
-                TweakStrings.Get(TranslationKeys.KeyLimiter.ASYNCHRONOUS_INPUT_SYSTEM) :
-                TweakStrings.Get(TranslationKeys.KeyLimiter.SYNCHRONOUS_INPUT_SYSTEM)));
+            hookIsActive
+                ? TweakStrings.Get(TranslationKeys.KeyLimiter.ASYNCHRONOUS_INPUT_SYSTEM)
+                : TweakStrings.Get(TranslationKeys.KeyLimiter.SYNCHRONOUS_INPUT_SYSTEM)));
         GUILayout.Space(12f);
 
         // List of registered keys
