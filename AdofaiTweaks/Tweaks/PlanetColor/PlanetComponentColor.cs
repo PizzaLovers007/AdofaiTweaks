@@ -59,40 +59,40 @@ public class PlanetComponentColor {
     public bool OnGUI() {
         var result = false;
 
-        MoreGUILayout.BeginIndent();
-        // GUILayout.BeginHorizontal();
-        // // TODO translate
-        // GUILayout.Label("Color Type: ");
-        // if (_openToolbar) {
-        //     ColorType = (PlanetColorType)GUILayout.Toolbar((int)ColorType, Enum.GetNames(typeof(PlanetColorType)));
-        // } else {
-        //     if (GUILayout.Button(nameof(ColorType))) {
-        //         _openToolbar = true;
-        //     }
-        // }
-        // GUILayout.EndHorizontal();
+        using (new MoreGUILayout.IndentScope()) {
+            // GUILayout.BeginHorizontal();
+            // // TODO translate
+            // GUILayout.Label("Color Type: ");
+            // if (_openToolbar) {
+            //     ColorType = (PlanetColorType)GUILayout.Toolbar((int)ColorType, Enum.GetNames(typeof(PlanetColorType)));
+            // } else {
+            //     if (GUILayout.Button(nameof(ColorType))) {
+            //         _openToolbar = true;
+            //     }
+            // }
+            // GUILayout.EndHorizontal();
 
-        switch (ColorType) {
-            case PlanetColorType.Solid:
-                var lastSolidColor = SolidColor;
+            switch (ColorType) {
+                case PlanetColorType.Solid:
+                    var lastSolidColor = SolidColor;
 
-                SolidColor = MoreGUILayout.ColorRgbaSliders(SolidColor);
-                if ((result |= lastSolidColor != SolidColor) || _solidColorHex.Length < 4) {
-                    _solidColorHex = SolidColor.ToHex(true);
-                }
+                    SolidColor = MoreGUILayout.ColorRgbaSliders(SolidColor);
+                    if ((result |= lastSolidColor != SolidColor) || _solidColorHex.Length < 4) {
+                        _solidColorHex = SolidColor.ToHex(true);
+                    }
 
-                _solidColorHex = MoreGUILayout.NamedTextField("Hex:", _solidColorHex, 108f);
-                _solidColorHex = "#" + Regex.Replace(_solidColorHex, "[^a-fA-F\\d]", string.Empty);
+                    _solidColorHex = MoreGUILayout.NamedTextField("Hex:", _solidColorHex, 108f);
+                    _solidColorHex = "#" + Regex.Replace(_solidColorHex, "[^a-fA-F\\d]", string.Empty);
 
-                if (result |= ColorUtility.TryParseHtmlString(_solidColorHex, out var newColor)) {
-                    SolidColor = newColor;
-                }
-                break;
+                    if (result |= ColorUtility.TryParseHtmlString(_solidColorHex, out var newColor)) {
+                        SolidColor = newColor;
+                    }
+                    break;
 
-            case PlanetColorType.Gradient:
-                break;
+                case PlanetColorType.Gradient:
+                    break;
+            }
         }
-        MoreGUILayout.EndIndent();
 
         return result;
     }

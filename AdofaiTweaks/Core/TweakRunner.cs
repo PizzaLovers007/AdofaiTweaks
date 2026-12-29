@@ -136,34 +136,38 @@ internal class TweakRunner
     /// </summary>
     internal void OnGUI() {
         // Draw header
-        GUILayout.BeginHorizontal();
-        bool newIsExpanded = GUILayout.Toggle(
-            Settings.IsExpanded,
-            Settings.IsEnabled ? (Settings.IsExpanded ? "◢" : "▶") : "",
-            new GUIStyle() {
-                fixedWidth = 10,
-                normal = new GUIStyleState() { textColor = Color.white },
-                fontSize = 15,
-                margin = new RectOffset(4, 2, 6, 6),
-            });
-        bool newIsEnabled = GUILayout.Toggle(
-            Settings.IsEnabled,
-            Tweak.Name,
-            new GUIStyle(GUI.skin.toggle) {
-                fontStyle = GlobalSettings.Language.IsSymbolLanguage()
-                    ? FontStyle.Normal
-                    : FontStyle.Bold,
-                font = GlobalSettings.Language.IsSymbolLanguage()
-                    ? TweakAssets.KoreanBoldFont
-                    : null,
-                margin = new RectOffset(0, 4, 4, 4),
-            });
-        GUILayout.Label("-");
-        GUILayout.Label(
-            Tweak.Description,
-            new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Italic });
-        GUILayout.FlexibleSpace();
-        GUILayout.EndHorizontal();
+        bool newIsExpanded, newIsEnabled;
+
+        using (new GUILayout.HorizontalScope()) {
+            newIsExpanded = GUILayout.Toggle(
+                Settings.IsExpanded,
+                Settings.IsEnabled ? (Settings.IsExpanded ? "◢" : "▶") : "",
+                new GUIStyle() {
+                    fixedWidth = 10,
+                    normal = new GUIStyleState() { textColor = Color.white },
+                    fontSize = 15,
+                    margin = new RectOffset(4, 2, 6, 6),
+                });
+
+            newIsEnabled = GUILayout.Toggle(
+                Settings.IsEnabled,
+                Tweak.Name,
+                new GUIStyle(GUI.skin.toggle) {
+                    fontStyle = GlobalSettings.Language.IsSymbolLanguage()
+                        ? FontStyle.Normal
+                        : FontStyle.Bold,
+                    font = GlobalSettings.Language.IsSymbolLanguage()
+                        ? TweakAssets.KoreanBoldFont
+                        : null,
+                    margin = new RectOffset(0, 4, 4, 4),
+                });
+
+            GUILayout.Label("-");
+            GUILayout.Label(
+                Tweak.Description,
+                new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Italic });
+            GUILayout.FlexibleSpace();
+        }
 
         // Handle enable/disable change
         if (newIsEnabled != Settings.IsEnabled) {
@@ -186,15 +190,13 @@ internal class TweakRunner
 
         // Draw custom options
         if (Settings.IsExpanded && Settings.IsEnabled) {
-            GUILayout.BeginHorizontal();
-            GUILayout.Space(24f);
-            GUILayout.BeginVertical();
-            Tweak.OnSettingsGUI();
+            using (new MoreGUILayout.IndentScope(24)) {
+                Tweak.OnSettingsGUI();
 #if DEBUG
-            OnDebugGUI();
+                OnDebugGUI();
 #endif
-            GUILayout.EndVertical();
-            GUILayout.EndHorizontal();
+            }
+
             GUILayout.Space(12f);
         }
     }
@@ -237,22 +239,22 @@ internal class TweakRunner
             GUILayout.Space(12f);
             GUILayout.Label("<color=#a7a7a7><i>List of patches</i></color>");
 
-            MoreGUILayout.BeginIndent();
-            foreach (TweakPatch patch in TweakPatches) {
-                if (patch.IsEnabled !=
-                    GUILayout.Toggle(
-                        patch.IsEnabled,
-                        $"<color=#a7a7a7><i>{(patch.IsEnabled ? "En" : "Dis")}abled | " +
-                        $"{(patch.IsValidPatch() ? "" : "Invalid ")}Patch [{patch.Metadata.PatchId}]</i></color>")
-                    && patch.IsValidPatch()) {
-                    if (patch.IsEnabled) {
-                        patch.Unpatch();
-                    } else {
-                        patch.Patch();
+            using (new MoreGUILayout.IndentScope()) {
+                foreach (TweakPatch patch in TweakPatches) {
+                    if (patch.IsEnabled !=
+                        GUILayout.Toggle(
+                            patch.IsEnabled,
+                            $"<color=#a7a7a7><i>{(patch.IsEnabled ? "En" : "Dis")}abled | " +
+                            $"{(patch.IsValidPatch() ? "" : "Invalid ")}Patch [{patch.Metadata.PatchId}]</i></color>")
+                        && patch.IsValidPatch()) {
+                        if (patch.IsEnabled) {
+                            patch.Unpatch();
+                        } else {
+                            patch.Patch();
+                        }
                     }
                 }
             }
-            MoreGUILayout.EndIndent();
         }
     }
 }

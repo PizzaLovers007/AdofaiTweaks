@@ -92,57 +92,54 @@ public class TweakKeyShortcut
     /// The label text that is shown before the shortcut GUI.
     /// </param>
     public void DrawShortcut(string labelText = null) {
-        GUILayout.BeginHorizontal();
-
-        if (!string.IsNullOrEmpty(labelText)) {
-            GUILayout.Label(labelText);
-            GUILayout.Space(8f);
-        }
-
-        // Control
-        PressCtrl = GUILayout.Toggle(PressCtrl, "Control");
-        GUILayout.Label(" + ");
-
-        // Shift
-        PressShift = GUILayout.Toggle(PressShift, "Shift");
-        GUILayout.Label(" + ");
-
-        // Alt
-        PressAlt = GUILayout.Toggle(PressAlt, "Alt");
-        GUILayout.Label(" + ");
-
-        // Keycode
-        var oldColor = GUI.color;
-        if (IsListening) {
-            GUI.color = new Color(1f, 0.5f, 0f); // orange
-        }
-        GUILayout.Box(PressKey.ToString());
-        GUI.color = oldColor;
-        string changeOrDoneText =
-            TweakStrings.Get(IsListening
-                ? TranslationKeys.Global.SHORTCUT_DONE
-                : TranslationKeys.Global.SHORTCUT_CHANGE_KEY);
-        GUILayout.Space(8f);
-        if (GUILayout.Button(changeOrDoneText)) {
-            IsListening = !IsListening;
-        }
-
-        if (IsListening) {
-            foreach (KeyCode code in Enum.GetValues(typeof(KeyCode))) {
-                // Skip key if not pressed or blacklisted
-                if (!Input.GetKeyDown(code) || BLACKLISTED_KEYS.Contains(code)) {
-                    continue;
-                }
-
-                // Change key
-                PressKey = code;
-                IsListening = false;
+        using (new GUILayout.HorizontalScope()) {
+            if (!string.IsNullOrEmpty(labelText)) {
+                GUILayout.Label(labelText);
+                GUILayout.Space(8f);
             }
+
+            // Control
+            PressCtrl = GUILayout.Toggle(PressCtrl, "Control");
+            GUILayout.Label(" + ");
+
+            // Shift
+            PressShift = GUILayout.Toggle(PressShift, "Shift");
+            GUILayout.Label(" + ");
+
+            // Alt
+            PressAlt = GUILayout.Toggle(PressAlt, "Alt");
+            GUILayout.Label(" + ");
+
+            // Keycode
+            var oldColor = GUI.color;
+            if (IsListening) {
+                GUI.color = new Color(1f, 0.5f, 0f); // orange
+            }
+            GUILayout.Box(PressKey.ToString());
+            GUI.color = oldColor;
+            string changeOrDoneText =
+                TweakStrings.Get(IsListening
+                    ? TranslationKeys.Global.SHORTCUT_DONE
+                    : TranslationKeys.Global.SHORTCUT_CHANGE_KEY);
+            GUILayout.Space(8f);
+            if (GUILayout.Button(changeOrDoneText)) {
+                IsListening = !IsListening;
+            }
+
+            if (IsListening) {
+                foreach (KeyCode code in Enum.GetValues(typeof(KeyCode))) {
+                    // Skip key if not pressed or blacklisted
+                    if (!Input.GetKeyDown(code) || BLACKLISTED_KEYS.Contains(code)) {
+                        continue;
+                    }
+
+                    // Change key
+                    PressKey = code;
+                    IsListening = false;
+                }
+            }
+
+            GUILayout.FlexibleSpace();
         }
-
-        GUILayout.FlexibleSpace();
-
-        // Exit scope
-        GUILayout.EndHorizontal();
     }
 }

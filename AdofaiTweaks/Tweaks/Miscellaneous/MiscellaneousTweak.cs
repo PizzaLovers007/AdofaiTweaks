@@ -51,38 +51,36 @@ public class MiscellaneousTweak : Tweak
             GUILayout.Toggle(
                 Settings.SetHitsoundVolume,
                 TweakStrings.Get(TranslationKeys.Miscellaneous.SET_HITSOUND_VOLUME))) {
-            MoreGUILayout.BeginIndent();
+            using (new MoreGUILayout.IndentScope()) {
+                // Hitsound volume slider
+                bool valueChanged = Settings.HitsoundVolumeScale == (
+                    Settings.HitsoundVolumeScale =
+                        Mathf.Min(
+                            MoreGUILayout.NamedSlider(
+                                TweakStrings.Get(TranslationKeys.Miscellaneous.CURRENT_HITSOUND_VOLUME),
+                                Settings.HitsoundVolumeScale * 100,
+                                0,
+                                100f,
+                                200f,
+                                roundNearest: 1f,
+                                valueFormat: "{0:0.#}%") / 100, 1));
 
-            // Hitsound volume slider
-            bool valueChanged = Settings.HitsoundVolumeScale == (
-                Settings.HitsoundVolumeScale =
-                    Mathf.Min(
-                        MoreGUILayout.NamedSlider(
-                            TweakStrings.Get(TranslationKeys.Miscellaneous.CURRENT_HITSOUND_VOLUME),
-                            Settings.HitsoundVolumeScale * 100,
-                            0,
-                            100f,
-                            200f,
-                            roundNearest: 1f,
-                            valueFormat: "{0:0.#}%") / 100, 1));
+                if (valueChanged) {
+                    Settings.UpdateVolume();
+                }
 
-            if (valueChanged) {
-                Settings.UpdateVolume();
+                // Force volume checkbox
+                Settings.HitsoundForceVolume =
+                    GUILayout.Toggle(
+                        Settings.HitsoundForceVolume,
+                        TweakStrings.Get(TranslationKeys.Miscellaneous.HITSOUND_FORCE_VOLUME));
+
+                // Ignore first value checkbox
+                Settings.HitsoundIgnoreStartingValue =
+                    GUILayout.Toggle(
+                        Settings.HitsoundIgnoreStartingValue,
+                        TweakStrings.Get(TranslationKeys.Miscellaneous.HITSOUND_IGNORE_STARTING_VALUE));
             }
-
-            // Force volume checkbox
-            Settings.HitsoundForceVolume =
-                GUILayout.Toggle(
-                    Settings.HitsoundForceVolume,
-                    TweakStrings.Get(TranslationKeys.Miscellaneous.HITSOUND_FORCE_VOLUME));
-
-            // Ignore first value checkbox
-            Settings.HitsoundIgnoreStartingValue =
-                GUILayout.Toggle(
-                    Settings.HitsoundIgnoreStartingValue,
-                    TweakStrings.Get(TranslationKeys.Miscellaneous.HITSOUND_IGNORE_STARTING_VALUE));
-
-            MoreGUILayout.EndIndent();
         }
 
         if (GameVersionState.OldAsyncInputAvailable) {

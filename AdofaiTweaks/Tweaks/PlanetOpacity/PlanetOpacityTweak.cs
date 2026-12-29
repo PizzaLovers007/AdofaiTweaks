@@ -54,134 +54,131 @@ public class PlanetOpacityTweak : Tweak
 
     /// <inheritdoc/>
     public override void OnSettingsGUI() {
-        GUILayout.BeginHorizontal();
-        MoreGUILayout.LabelPair(
-            TweakStrings.Get(TranslationKeys.PlanetOpacity.PLANET_ONE),
-            TweakStrings.Get(TranslationKeys.PlanetOpacity.PLANET_TWO),
-            200f);
-        GUILayout.EndHorizontal();
-
-        MoreGUILayout.BeginIndent();
+        using (new GUILayout.HorizontalScope()) {
+            MoreGUILayout.LabelPair(
+                TweakStrings.Get(TranslationKeys.PlanetOpacity.PLANET_ONE),
+                TweakStrings.Get(TranslationKeys.PlanetOpacity.PLANET_TWO),
+                200f);
+        }
 
         float newOpacity1, newOpacity2;
-        (newOpacity1, newOpacity2) =
-            MoreGUILayout.NamedSliderPair(
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.BODY),
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.BODY),
-                Settings.PlanetOpacity1.Body,
-                Settings.PlanetOpacity2.Body,
-                0f,
-                100f,
-                150f,
-                roundNearest: 1,
-                labelWidth: 80f,
-                valueFormat: "{0}%");
-        // ReSharper disable CompareOfFloatsByEqualityOperator
-        if (newOpacity1 != Settings.PlanetOpacity1.Body
-            || newOpacity2 != Settings.PlanetOpacity2.Body) {
-            // ReSharper restore CompareOfFloatsByEqualityOperator
-            Settings.PlanetOpacity1.Body = newOpacity1;
-            Settings.PlanetOpacity2.Body = newOpacity2;
-            UpdatePlanetColors();
+        using (new MoreGUILayout.IndentScope()) {
+            (newOpacity1, newOpacity2) =
+                MoreGUILayout.NamedSliderPair(
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.BODY),
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.BODY),
+                    Settings.PlanetOpacity1.Body,
+                    Settings.PlanetOpacity2.Body,
+                    0f,
+                    100f,
+                    150f,
+                    roundNearest: 1,
+                    labelWidth: 80f,
+                    valueFormat: "{0}%");
+            // ReSharper disable CompareOfFloatsByEqualityOperator
+            if (newOpacity1 != Settings.PlanetOpacity1.Body
+                || newOpacity2 != Settings.PlanetOpacity2.Body) {
+                // ReSharper restore CompareOfFloatsByEqualityOperator
+                Settings.PlanetOpacity1.Body = newOpacity1;
+                Settings.PlanetOpacity2.Body = newOpacity2;
+                UpdatePlanetColors();
+            }
+
+            (newOpacity1, newOpacity2) =
+                MoreGUILayout.NamedSliderPair(
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.TAIL),
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.TAIL),
+                    Settings.PlanetOpacity1.Tail,
+                    Settings.PlanetOpacity2.Tail,
+                    0f,
+                    100f,
+                    150f,
+                    roundNearest: 1,
+                    labelWidth: 80f,
+                    valueFormat: "{0}%");
+            // ReSharper disable CompareOfFloatsByEqualityOperator
+            if (newOpacity1 != Settings.PlanetOpacity1.Tail
+                || newOpacity2 != Settings.PlanetOpacity2.Tail) {
+                // ReSharper restore CompareOfFloatsByEqualityOperator
+                Settings.PlanetOpacity1.Tail = newOpacity1;
+                Settings.PlanetOpacity2.Tail = newOpacity2;
+                UpdatePlanetColors();
+            }
+
+            (newOpacity1, newOpacity2) =
+                MoreGUILayout.NamedSliderPair(
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.RING),
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.RING),
+                    Settings.PlanetOpacity1.Ring,
+                    Settings.PlanetOpacity2.Ring,
+                    0f,
+                    100f,
+                    150f,
+                    roundNearest: 1,
+                    labelWidth: 80f,
+                    valueFormat: "{0}%");
+            // ReSharper disable CompareOfFloatsByEqualityOperator
+            if (newOpacity1 != Settings.PlanetOpacity1.Ring
+                || newOpacity2 != Settings.PlanetOpacity2.Ring) {
+                // ReSharper restore CompareOfFloatsByEqualityOperator
+                Settings.PlanetOpacity1.Ring = newOpacity1;
+                Settings.PlanetOpacity2.Ring = newOpacity2;
+                UpdatePlanetColors();
+            }
         }
 
-        (newOpacity1, newOpacity2) =
-            MoreGUILayout.NamedSliderPair(
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.TAIL),
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.TAIL),
-                Settings.PlanetOpacity1.Tail,
-                Settings.PlanetOpacity2.Tail,
-                0f,
-                100f,
-                150f,
-                roundNearest: 1,
-                labelWidth: 80f,
-                valueFormat: "{0}%");
-        // ReSharper disable CompareOfFloatsByEqualityOperator
-        if (newOpacity1 != Settings.PlanetOpacity1.Tail
-            || newOpacity2 != Settings.PlanetOpacity2.Tail) {
-            // ReSharper restore CompareOfFloatsByEqualityOperator
-            Settings.PlanetOpacity1.Tail = newOpacity1;
-            Settings.PlanetOpacity2.Tail = newOpacity2;
-            UpdatePlanetColors();
-        }
-
-        (newOpacity1, newOpacity2) =
-            MoreGUILayout.NamedSliderPair(
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.RING),
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.RING),
-                Settings.PlanetOpacity1.Ring,
-                Settings.PlanetOpacity2.Ring,
-                0f,
-                100f,
-                150f,
-                roundNearest: 1,
-                labelWidth: 80f,
-                valueFormat: "{0}%");
-        // ReSharper disable CompareOfFloatsByEqualityOperator
-        if (newOpacity1 != Settings.PlanetOpacity1.Ring
-            || newOpacity2 != Settings.PlanetOpacity2.Ring) {
-            // ReSharper restore CompareOfFloatsByEqualityOperator
-            Settings.PlanetOpacity1.Ring = newOpacity1;
-            Settings.PlanetOpacity2.Ring = newOpacity2;
-            UpdatePlanetColors();
-        }
-
-        MoreGUILayout.EndIndent();
         GUILayout.Space(12f);
 
         GUILayout.Label(
             TweakStrings.Get(TranslationKeys.PlanetOpacity.PLANET_THREE),
             GUILayout.Width(200f));
 
-        MoreGUILayout.BeginIndent();
+        using (new MoreGUILayout.IndentScope()) {
+            newOpacity1 =
+                MoreGUILayout.NamedSlider(
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.BODY),
+                    Settings.PlanetOpacity3.Body,
+                    0f,
+                    100f,
+                    150f,
+                    roundNearest: 1,
+                    labelWidth: 80f,
+                    valueFormat: "{0}%");
+            if (newOpacity1 != Settings.PlanetOpacity3.Body) {
+                Settings.PlanetOpacity3.Body = newOpacity1;
+                UpdatePlanetColors();
+            }
 
-        newOpacity1 =
-            MoreGUILayout.NamedSlider(
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.BODY),
-                Settings.PlanetOpacity3.Body,
-                0f,
-                100f,
-                150f,
-                roundNearest: 1,
-                labelWidth: 80f,
-                valueFormat: "{0}%");
-        if (newOpacity1 != Settings.PlanetOpacity3.Body) {
-            Settings.PlanetOpacity3.Body = newOpacity1;
-            UpdatePlanetColors();
+            newOpacity1 =
+                MoreGUILayout.NamedSlider(
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.TAIL),
+                    Settings.PlanetOpacity3.Tail,
+                    0f,
+                    100f,
+                    150f,
+                    roundNearest: 1,
+                    labelWidth: 80f,
+                    valueFormat: "{0}%");
+            if (newOpacity1 != Settings.PlanetOpacity3.Tail) {
+                Settings.PlanetOpacity3.Tail = newOpacity1;
+                UpdatePlanetColors();
+            }
+
+            newOpacity1 =
+                MoreGUILayout.NamedSlider(
+                    TweakStrings.Get(TranslationKeys.PlanetOpacity.RING),
+                    Settings.PlanetOpacity3.Ring,
+                    0f,
+                    100f,
+                    150f,
+                    roundNearest: 1,
+                    labelWidth: 80f,
+                    valueFormat: "{0}%");
+            if (newOpacity1 != Settings.PlanetOpacity3.Ring) {
+                Settings.PlanetOpacity3.Ring = newOpacity1;
+                UpdatePlanetColors();
+            }
         }
-
-        newOpacity1 =
-            MoreGUILayout.NamedSlider(
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.TAIL),
-                Settings.PlanetOpacity3.Tail,
-                0f,
-                100f,
-                150f,
-                roundNearest: 1,
-                labelWidth: 80f,
-                valueFormat: "{0}%");
-        if (newOpacity1 != Settings.PlanetOpacity3.Tail) {
-            Settings.PlanetOpacity3.Tail = newOpacity1;
-            UpdatePlanetColors();
-        }
-
-        newOpacity1 =
-            MoreGUILayout.NamedSlider(
-                TweakStrings.Get(TranslationKeys.PlanetOpacity.RING),
-                Settings.PlanetOpacity3.Ring,
-                0f,
-                100f,
-                150f,
-                roundNearest: 1,
-                labelWidth: 80f,
-                valueFormat: "{0}%");
-        if (newOpacity1 != Settings.PlanetOpacity3.Ring) {
-            Settings.PlanetOpacity3.Ring = newOpacity1;
-            UpdatePlanetColors();
-        }
-
-        MoreGUILayout.EndIndent();
     }
 
     /// <inheritdoc/>

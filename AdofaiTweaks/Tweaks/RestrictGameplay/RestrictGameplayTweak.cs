@@ -51,74 +51,70 @@ internal class RestrictGameplayTweak : Tweak {
         if (Settings.RestrictJudgment = GUILayout.Toggle(
             Settings.RestrictJudgment,
             TweakStrings.Get(TranslationKeys.RestrictGameplay.RESTRICT_JUDGMENT))) {
-            MoreGUILayout.BeginIndent();
-
-            // Select judgment to restrict
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.SELECT_JUDGMENT));
-            MoreGUILayout.BeginIndent();
-            foreach (var hitMargin in JudgmentsToRestrict) {
-                Settings.RestrictedJudgments[(int)hitMargin] = GUILayout.Toggle(
-                    Settings.RestrictedJudgments[(int)hitMargin],
-                    TweakStrings.Get(
-                        TranslationKeys.RestrictGameplay.RESTRICT_JUDGMENT_ITEM,
-                        [TweakStrings.GetRDString($"HitMargin.{hitMargin}")]));
-            }
-            MoreGUILayout.EndIndent();
-
-            // Select penalty for this restriction
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.SELECT_PENALTY));
-            foreach (var action in RestrictActions) {
-                if (GUILayout.Toggle(
-                        Settings.RestrictGameplayActionForJudgment == action,
-                        TweakStrings.Get($"RESTRICT_GAMEPLAY_I_RESTRICT_ACTION.{action}"))
-                    && Settings.RestrictGameplayActionForJudgment != action) {
-                    Settings.RestrictGameplayActionForJudgment = action;
+            using (new MoreGUILayout.IndentScope()) {
+                // Select judgment to restrict
+                GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.SELECT_JUDGMENT));
+                using (new MoreGUILayout.IndentScope()) {
+                    foreach (var hitMargin in JudgmentsToRestrict) {
+                        Settings.RestrictedJudgments[(int)hitMargin] = GUILayout.Toggle(
+                            Settings.RestrictedJudgments[(int)hitMargin],
+                            TweakStrings.Get(
+                                TranslationKeys.RestrictGameplay.RESTRICT_JUDGMENT_ITEM,
+                                [TweakStrings.GetRDString($"HitMargin.{hitMargin}")]));
+                    }
                 }
+
+                // Select penalty for this restriction
+                GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.SELECT_PENALTY));
+                foreach (var action in RestrictActions) {
+                    if (GUILayout.Toggle(
+                            Settings.RestrictGameplayActionForJudgment == action,
+                            TweakStrings.Get($"RESTRICT_GAMEPLAY_I_RESTRICT_ACTION.{action}"))
+                        && Settings.RestrictGameplayActionForJudgment != action) {
+                        Settings.RestrictGameplayActionForJudgment = action;
+                    }
+                }
+
+                // Custom death message for this restriction
+                GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.CUSTOM_DEATH_JUDGMENT));
+                Settings.CustomDeathStringForJudgment = GUILayout.TextField(Settings.CustomDeathStringForJudgment);
             }
-
-            // Custom death message for this restriction
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.CUSTOM_DEATH_JUDGMENT));
-            Settings.CustomDeathStringForJudgment = GUILayout.TextField(Settings.CustomDeathStringForJudgment);
-
-            MoreGUILayout.EndIndent();
         }
 
         if (Settings.RestrictAverageAngle = GUILayout.Toggle(
             Settings.RestrictAverageAngle,
             TweakStrings.Get(TranslationKeys.RestrictGameplay.RESTRICT_AVERAGE_ANGLE))) {
-            MoreGUILayout.BeginIndent();
+            using (new MoreGUILayout.IndentScope()) {
+                // Set threshold for average angle
+                using (new GUILayout.HorizontalScope()) {
+                    GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.RESTRICT_AVERAGE_ANGLE_THRESHOLD));
 
-            // Set threshold for average angle
-            GUILayout.BeginHorizontal();
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.RESTRICT_AVERAGE_ANGLE_THRESHOLD));
+                    GUILayout.Label(" ±");
+                    var textFieldValue =
+                        Convert.ToSingle(
+                            GUILayout.TextField(Settings.AllowedAverageAngleThreshold.ToString(CultureInfo.InvariantCulture)));
+                    GUILayout.Label("°");
 
-            GUILayout.Label(" ±");
-            var textFieldValue =
-                Convert.ToSingle(
-                    GUILayout.TextField(Settings.AllowedAverageAngleThreshold.ToString(CultureInfo.InvariantCulture)));
-            GUILayout.Label("°");
-
-            if (textFieldValue > 0) {
-                Settings.AllowedAverageAngleThreshold = textFieldValue;
-            }
-            GUILayout.EndHorizontal();
-
-            // Select penalty for this restriction
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.SELECT_PENALTY));
-            foreach (var action in RestrictActions) {
-                if (GUILayout.Toggle(
-                        Settings.RestrictGameplayActionForAverageAngle == action,
-                        TweakStrings.Get($"RESTRICT_GAMEPLAY_I_RESTRICT_ACTION.{action}"))
-                    && Settings.RestrictGameplayActionForAverageAngle != action) {
-                    Settings.RestrictGameplayActionForAverageAngle = action;
+                    if (textFieldValue > 0) {
+                        Settings.AllowedAverageAngleThreshold = textFieldValue;
+                    }
                 }
+
+                // Select penalty for this restriction
+                GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.SELECT_PENALTY));
+                foreach (var action in RestrictActions) {
+                    if (GUILayout.Toggle(
+                            Settings.RestrictGameplayActionForAverageAngle == action,
+                            TweakStrings.Get($"RESTRICT_GAMEPLAY_I_RESTRICT_ACTION.{action}"))
+                        && Settings.RestrictGameplayActionForAverageAngle != action) {
+                        Settings.RestrictGameplayActionForAverageAngle = action;
+                    }
+                }
+
+                // Custom death message for this restriction
+                GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.CUSTOM_DEATH_AVERAGE_ANGLE));
+                Settings.CustomDeathStringForAverageAngle = GUILayout.TextField(Settings.CustomDeathStringForAverageAngle);
             }
-
-            // Custom death message for this restriction
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.CUSTOM_DEATH_AVERAGE_ANGLE));
-            Settings.CustomDeathStringForAverageAngle = GUILayout.TextField(Settings.CustomDeathStringForAverageAngle);
-
-            MoreGUILayout.EndIndent();
         }
     }
 

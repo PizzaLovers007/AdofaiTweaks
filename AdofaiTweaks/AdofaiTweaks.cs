@@ -182,46 +182,47 @@ public static class AdofaiTweaks
         GUILayout.Space(4);
 
         // Language chooser
-        GUILayout.BeginHorizontal();
-        GUILayout.Space(4);
-        GUILayout.Label(
-            TweakStrings.Get(TranslationKeys.Global.GLOBAL_LANGUAGE),
-            new GUIStyle(GUI.skin.label) {
-                fontStyle = GlobalSettings.Language.IsSymbolLanguage()
-                    ? FontStyle.Normal
-                    : FontStyle.Bold,
-                font = GlobalSettings.Language.IsSymbolLanguage()
-                    ? TweakAssets.KoreanBoldFont
-                    : null,
-            });
-        foreach (LanguageEnum language in Enum.GetValues(typeof(LanguageEnum))) {
-            string langString =
-                TweakStrings.GetForLanguage(TranslationKeys.Global.LANGUAGE_NAME, language);
+        using (new GUILayout.HorizontalScope()) {
+            GUILayout.Space(4);
+            GUILayout.Label(
+                TweakStrings.Get(TranslationKeys.Global.GLOBAL_LANGUAGE),
+                new GUIStyle(GUI.skin.label) {
+                    fontStyle = GlobalSettings.Language.IsSymbolLanguage()
+                        ? FontStyle.Normal
+                        : FontStyle.Bold,
+                    font = GlobalSettings.Language.IsSymbolLanguage()
+                        ? TweakAssets.KoreanBoldFont
+                        : null,
+                });
+            foreach (LanguageEnum language in Enum.GetValues(typeof(LanguageEnum))) {
+                string langString =
+                    TweakStrings.GetForLanguage(TranslationKeys.Global.LANGUAGE_NAME, language);
 
-            // Set special styles for selected and Korean language
-            GUIStyle style = new GUIStyle(GUI.skin.button);
-            if (language == GlobalSettings.Language) {
-                if (language.IsSymbolLanguage()) {
-                    style.font = TweakAssets.KoreanBoldFont;
+                // Set special styles for selected and Korean language
+                GUIStyle style = new GUIStyle(GUI.skin.button);
+                if (language == GlobalSettings.Language) {
+                    if (language.IsSymbolLanguage()) {
+                        style.font = TweakAssets.KoreanBoldFont;
+                        style.fontSize = 15;
+                    } else {
+                        style.fontStyle = FontStyle.Bold;
+                    }
+                } else if (language.IsSymbolLanguage()) {
+                    style.font = TweakAssets.SymbolLangNormalFont;
                     style.fontSize = 15;
-                } else {
-                    style.fontStyle = FontStyle.Bold;
                 }
-            } else if (language.IsSymbolLanguage()) {
-                style.font = TweakAssets.SymbolLangNormalFont;
-                style.fontSize = 15;
+
+                bool click = GUILayout.Button(langString, style);
+                if (click) {
+                    GlobalSettings.Language = language;
+                    foreach (TweakRunner runner in tweakRunners) {
+                        runner.OnLanguageChange();
+                    }
+                }
             }
 
-            bool click = GUILayout.Button(langString, style);
-            if (click) {
-                GlobalSettings.Language = language;
-                foreach (TweakRunner runner in tweakRunners) {
-                    runner.OnLanguageChange();
-                }
-            }
+            GUILayout.FlexibleSpace();
         }
-        GUILayout.FlexibleSpace();
-        GUILayout.EndHorizontal();
 
         // Show each tweak's GUI
         GUILayout.Space(4);

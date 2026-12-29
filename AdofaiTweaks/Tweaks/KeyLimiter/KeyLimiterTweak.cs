@@ -92,7 +92,7 @@ public class KeyLimiterTweak : Tweak
 
     private void DrawKeyRegisterSettingsGUI() {
         var hookIsActive = SkyHookManager.Instance?.isHookActive ?? false;
-        
+
         // Input type header
         GUILayout.Label(TweakStrings.Get(
             TranslationKeys.KeyLimiter.SELECTED_INPUT_SYSTEM,
@@ -103,54 +103,58 @@ public class KeyLimiterTweak : Tweak
 
         // List of registered keys
         GUILayout.Label(TweakStrings.Get(TranslationKeys.KeyLimiter.REGISTERED_KEYS));
-        GUILayout.BeginHorizontal();
-        GUILayout.Space(20f);
-        GUILayout.BeginVertical();
-        GUILayout.Space(8f);
-        GUILayout.EndVertical();
-        if (hookIsActive) {
-            foreach (var code in Settings.ActiveAsyncKeys) {
-                var label = new StringBuilder();
+        using (new GUILayout.HorizontalScope()) {
+            GUILayout.Space(20);
 
-                label.Append(code);
-                label.Append('(');
-                label.Append(SkyHookUtils.GetLabel(code));
-                label.Append(')');
+            using (new GUILayout.VerticalScope()) {
+                GUILayout.Space(8);
+            }
 
-                GUILayout.Label(label.ToString());
-                GUILayout.Space(8f);
+            if (hookIsActive) {
+                foreach (var code in Settings.ActiveAsyncKeys) {
+                    var label = new StringBuilder();
+
+                    label.Append(code);
+                    label.Append('(');
+                    label.Append(SkyHookUtils.GetLabel(code));
+                    label.Append(')');
+
+                    GUILayout.Label(label.ToString());
+                    GUILayout.Space(8f);
+                }
+            } else {
+                foreach (KeyCode code in Settings.ActiveKeys) {
+                    GUILayout.Label(code.ToString());
+                    GUILayout.Space(8f);
+                }
             }
-        } else {
-            foreach (KeyCode code in Settings.ActiveKeys) {
-                GUILayout.Label(code.ToString());
-                GUILayout.Space(8f);
-            }
+
+            GUILayout.FlexibleSpace();
         }
-        GUILayout.FlexibleSpace();
-        GUILayout.EndHorizontal();
+
         GUILayout.Space(12f);
 
         // Record keys toggle
-        GUILayout.BeginHorizontal();
-        if (Settings.IsListening) {
-            if (GUILayout.Button(TweakStrings.Get(TranslationKeys.KeyLimiter.DONE))) {
-                Settings.IsListening = false;
-            }
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.KeyLimiter.PRESS_KEY_REGISTER));
-        } else {
-            if (GUILayout.Button(TweakStrings.Get(TranslationKeys.KeyLimiter.CHANGE_KEYS))) {
-                Settings.IsListening = true;
-            }
-            if (GUILayout.Button(TweakStrings.Get(TranslationKeys.KeyLimiter.CLEAR_ALL_KEYS))) {
-                if (hookIsActive) {
-                    Settings.ActiveAsyncKeys.Clear();
-                } else {
-                    Settings.ActiveKeys.Clear();
+        using (new GUILayout.HorizontalScope()) {
+            if (Settings.IsListening) {
+                if (GUILayout.Button(TweakStrings.Get(TranslationKeys.KeyLimiter.DONE))) {
+                    Settings.IsListening = false;
+                }
+                GUILayout.Label(TweakStrings.Get(TranslationKeys.KeyLimiter.PRESS_KEY_REGISTER));
+            } else {
+                if (GUILayout.Button(TweakStrings.Get(TranslationKeys.KeyLimiter.CHANGE_KEYS))) {
+                    Settings.IsListening = true;
+                }
+                if (GUILayout.Button(TweakStrings.Get(TranslationKeys.KeyLimiter.CLEAR_ALL_KEYS))) {
+                    if (hookIsActive) {
+                        Settings.ActiveAsyncKeys.Clear();
+                    } else {
+                        Settings.ActiveKeys.Clear();
+                    }
                 }
             }
+            GUILayout.FlexibleSpace();
         }
-        GUILayout.FlexibleSpace();
-        GUILayout.EndHorizontal();
 
         // Limit CLS toggle
         Settings.LimitKeyOnCLS =

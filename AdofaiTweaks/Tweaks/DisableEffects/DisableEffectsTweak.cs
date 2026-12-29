@@ -31,47 +31,46 @@ public class DisableEffectsTweak : Tweak
     private IDictionary<Filter, bool> FilterExcludeDict;
     private bool DisplayList;
 
-    private Vector2 scrollPosition;
+    private Vector2 _scrollPosition;
 
     /// <inheritdoc/>
     public override void OnSettingsGUI() {
         // Filter
-        GUILayout.BeginHorizontal();
-        if (Settings.DisableFilter =
-            GUILayout.Toggle(
-                Settings.DisableFilter,
-                TweakStrings.Get(
-                    TranslationKeys.DisableEffects.FILTER,
-                    RDString.GetEnumValue(Filter.Grayscale),
-                    RDString.GetEnumValue(Filter.Arcade)))) {
-            // Exclude specific filter from being disabled
-            if (GUILayout.Button(TweakStrings.Get(TranslationKeys.DisableEffects.EXCLUDE_FILTER_LIST, Settings.FilterExcludeList.Count))) {
-                DisplayList = !DisplayList;
-            }
-
-            if (DisplayList) {
-                GUILayout.EndHorizontal();
-
-                GUILayout.Space(10f);
-                GUILayout.Label(TweakStrings.Get(TranslationKeys.DisableEffects.EXCLUDE_FILTER_START_LIST));
-
-                GUILayout.BeginHorizontal();
-                GUILayout.Space(20f);
-
-                scrollPosition = GUILayout.BeginScrollView(
-                    scrollPosition, GUILayout.Height(140f));
-                foreach (Filter f in Enum.GetValues(typeof(Filter))) {
-                    bool flag = GUILayout.Toggle(FilterExcludeDict[f], RDString.GetEnumValue(f));
-                    if (FilterExcludeDict[f] != flag) {
-                        FilterExcludeDict[f] = flag;
-                        UpdateExcludeList();
-                    }
+        using (new GUILayout.HorizontalScope()) {
+            if (Settings.DisableFilter =
+                GUILayout.Toggle(
+                    Settings.DisableFilter,
+                    TweakStrings.Get(
+                        TranslationKeys.DisableEffects.FILTER,
+                        RDString.GetEnumValue(Filter.Grayscale),
+                        RDString.GetEnumValue(Filter.Arcade)))) {
+                // Exclude specific filter from being disabled
+                if (GUILayout.Button(TweakStrings.Get(TranslationKeys.DisableEffects.EXCLUDE_FILTER_LIST, Settings.FilterExcludeList.Count))) {
+                    DisplayList = !DisplayList;
                 }
-                GUILayout.EndScrollView();
             }
         }
 
-        GUILayout.EndHorizontal();
+        if (Settings.DisableFilter && DisplayList) {
+            GUILayout.Space(10f);
+            GUILayout.Label(TweakStrings.Get(TranslationKeys.DisableEffects.EXCLUDE_FILTER_START_LIST));
+
+            using (new GUILayout.HorizontalScope()) {
+                GUILayout.Space(20f);
+
+                using (var scroll = new GUILayout.ScrollViewScope(_scrollPosition, GUILayout.Height(140))) {
+                    _scrollPosition = scroll.scrollPosition;
+
+                    foreach (Filter f in Enum.GetValues(typeof(Filter))) {
+                        bool flag = GUILayout.Toggle(FilterExcludeDict[f], RDString.GetEnumValue(f));
+                        if (FilterExcludeDict[f] != flag) {
+                            FilterExcludeDict[f] = flag;
+                            UpdateExcludeList();
+                        }
+                    }
+                }
+            }
+        }
 
         // Bloom
         Settings.DisableBloom =

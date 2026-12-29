@@ -9,11 +9,13 @@ namespace AdofaiTweaks.Core;
 /// </summary>
 public static class MoreGUILayout
 {
+    private const float DefaultIndentSize = 20f;
+
     /// <summary>
     /// Begins an indented section with a given indentation size.
     /// </summary>
     /// <param name="indentSize">The size of the indentation.</param>
-    public static void BeginIndent(float indentSize = 20f) {
+    public static void BeginIndent(float indentSize = DefaultIndentSize) {
         GUILayout.BeginHorizontal();
         GUILayout.Space(indentSize);
         GUILayout.BeginVertical();
@@ -26,6 +28,21 @@ public static class MoreGUILayout
         GUILayout.EndVertical();
         GUILayout.EndHorizontal();
     }
+
+    /// <summary>
+    /// Disposable helper class for managing <see cref="BeginIndent"/> / <see cref="EndIndent"/>.
+    /// </summary>
+    public class IndentScope : GUI.Scope {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="IndentScope"/> class.
+        /// </summary>
+        /// <param name="indentSize">The size of the indentation.</param>
+        public IndentScope(float indentSize = DefaultIndentSize) => BeginIndent(indentSize);
+
+        /// <inheritdoc/>
+        protected override void CloseScope() => EndIndent();
+    }
+
 
     /// <summary>
     /// Displays RGB sliders for the given color.
@@ -155,19 +172,19 @@ public static class MoreGUILayout
         float roundNearest = 0,
         float labelWidth = 0,
         string valueFormat = "{0}") {
-        GUILayout.BeginHorizontal();
-        float newValue =
-            NamedSliderContent(
-                name,
-                value,
-                leftValue,
-                rightValue,
-                sliderWidth,
-                roundNearest,
-                labelWidth,
-                valueFormat);
-        GUILayout.EndHorizontal();
-        return newValue;
+        using (new GUILayout.HorizontalScope()) {
+            float newValue =
+                NamedSliderContent(
+                    name,
+                    value,
+                    leftValue,
+                    rightValue,
+                    sliderWidth,
+                    roundNearest,
+                    labelWidth,
+                    valueFormat);
+            return newValue;
+        }
     }
 
     /// <summary>
@@ -211,29 +228,29 @@ public static class MoreGUILayout
         float roundNearest = 0,
         float labelWidth = 0,
         string valueFormat = "{0}") {
-        GUILayout.BeginHorizontal();
-        float newValue1 =
-            NamedSliderContent(
-                name1,
-                value1,
-                leftValue,
-                rightValue,
-                sliderWidth,
-                roundNearest,
-                labelWidth,
-                valueFormat);
-        float newValue2 =
-            NamedSliderContent(
-                name2,
-                value2,
-                leftValue,
-                rightValue,
-                sliderWidth,
-                roundNearest,
-                labelWidth,
-                valueFormat);
-        GUILayout.EndHorizontal();
-        return (newValue1, newValue2);
+        using (new GUILayout.HorizontalScope()) {
+            float newValue1 =
+                NamedSliderContent(
+                    name1,
+                    value1,
+                    leftValue,
+                    rightValue,
+                    sliderWidth,
+                    roundNearest,
+                    labelWidth,
+                    valueFormat);
+            float newValue2 =
+                NamedSliderContent(
+                    name2,
+                    value2,
+                    leftValue,
+                    rightValue,
+                    sliderWidth,
+                    roundNearest,
+                    labelWidth,
+                    valueFormat);
+            return (newValue1, newValue2);
+        }
     }
 
     private static float NamedSliderContent(
@@ -281,10 +298,10 @@ public static class MoreGUILayout
         string value,
         float fieldWidth,
         float labelWidth = 0) {
-        GUILayout.BeginHorizontal();
-        string newValue = NamedTextFieldContent(name, value, fieldWidth, labelWidth);
-        GUILayout.EndHorizontal();
-        return newValue;
+        using (new GUILayout.HorizontalScope()) {
+            string newValue = NamedTextFieldContent(name, value, fieldWidth, labelWidth);
+            return newValue;
+        }
     }
 
     /// <summary>
@@ -314,11 +331,11 @@ public static class MoreGUILayout
         string value2,
         float fieldWidth,
         float labelWidth = 0) {
-        GUILayout.BeginHorizontal();
-        string newValue1 = NamedTextFieldContent(name1, value1, fieldWidth, labelWidth);
-        string newValue2 = NamedTextFieldContent(name2, value2, fieldWidth, labelWidth);
-        GUILayout.EndHorizontal();
-        return (newValue1, newValue2);
+        using (new GUILayout.HorizontalScope()) {
+            string newValue1 = NamedTextFieldContent(name1, value1, fieldWidth, labelWidth);
+            string newValue2 = NamedTextFieldContent(name2, value2, fieldWidth, labelWidth);
+            return (newValue1, newValue2);
+        }
     }
 
     private static string NamedTextFieldContent(
@@ -347,24 +364,24 @@ public static class MoreGUILayout
     /// width.
     /// </param>
     public static void LabelPair(string text1, string text2, float textWidth = 0) {
-        GUILayout.BeginHorizontal();
-        if (textWidth == 0) {
-            GUILayout.Label(text1);
-            GUILayout.Space(4f);
-        } else {
-            GUILayout.Label(text1, GUILayout.Width(textWidth));
+        using (new GUILayout.HorizontalScope()) {
+            if (textWidth == 0) {
+                GUILayout.Label(text1);
+                GUILayout.Space(4f);
+            } else {
+                GUILayout.Label(text1, GUILayout.Width(textWidth));
+            }
+            GUILayout.FlexibleSpace();
+            GUILayout.Space(8f);
+            if (textWidth == 0) {
+                GUILayout.Label(text2);
+                GUILayout.Space(4f);
+            } else {
+                GUILayout.Label(text2, GUILayout.Width(textWidth));
+            }
+            GUILayout.FlexibleSpace();
+            GUILayout.Space(20f);
         }
-        GUILayout.FlexibleSpace();
-        GUILayout.Space(8f);
-        if (textWidth == 0) {
-            GUILayout.Label(text2);
-            GUILayout.Space(4f);
-        } else {
-            GUILayout.Label(text2, GUILayout.Width(textWidth));
-        }
-        GUILayout.FlexibleSpace();
-        GUILayout.Space(20f);
-        GUILayout.EndHorizontal();
     }
 
     /// <summary>
@@ -389,28 +406,32 @@ public static class MoreGUILayout
         for (int i = 0; i < list.Count; i++) {
             T curr = list[i];
             string name = nameFunc.Invoke(curr);
-            GUILayout.BeginHorizontal();
 
             // Move up/down
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("▲") && i > 0) {
-                moveUp = i;
-            }
-            if (GUILayout.Button("▼") && i < list.Count - 1) {
-                moveDown = i;
-            }
-            GUILayout.EndHorizontal();
+            using (new GUILayout.HorizontalScope())
+            {
+                using (new GUILayout.HorizontalScope())
+                {
+                    if (GUILayout.Button("▲") && i > 0) {
+                        moveUp = i;
+                    }
 
-            GUILayout.Space(8f);
+                    if (GUILayout.Button("▼") && i < list.Count - 1) {
+                        moveDown = i;
+                    }
+                }
 
-            if (GUILayout.Toggle(selectedIndex == i, name) && selectedIndex != i) {
-                selectedIndex = i;
-                changed = true;
+                GUILayout.Space(8f);
+
+                if (GUILayout.Toggle(selectedIndex == i, name) && selectedIndex != i) {
+                    selectedIndex = i;
+                    changed = true;
+                }
+
+                GUILayout.FlexibleSpace();
             }
-            GUILayout.FlexibleSpace();
-
-            GUILayout.EndHorizontal();
         }
+
         if (moveUp != -1) {
             changed = true;
             (list[moveUp], list[moveUp - 1]) = (list[moveUp - 1], list[moveUp]);

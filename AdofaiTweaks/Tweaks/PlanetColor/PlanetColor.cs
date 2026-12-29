@@ -59,27 +59,19 @@ public class PlanetColor {
 
         var lastEnabled = Enabled;
         if (Enabled = GUILayout.Toggle(Enabled, Name)) {
-            MoreGUILayout.BeginIndent();
+            using (new MoreGUILayout.IndentScope()) {
+                using (new GUILayout.HorizontalScope()) {
+                    using (new GUILayout.VerticalScope()) {
+                        GUILayout.Label(TweakStrings.Get(TranslationKeys.PlanetColor.BODY));
+                        callOnChanged |= Body.OnGUI();
+                    }
 
-            GUILayout.BeginHorizontal();
-
-            GUILayout.BeginVertical();
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.PlanetColor.BODY));
-
-            callOnChanged |= Body.OnGUI();
-
-            GUILayout.EndVertical();
-
-            GUILayout.BeginVertical();
-            GUILayout.Label(TweakStrings.Get(TranslationKeys.PlanetColor.TAIL));
-
-            callOnChanged |= Tail.OnGUI();
-
-            GUILayout.EndVertical();
-
-            GUILayout.EndHorizontal();
-
-            MoreGUILayout.EndIndent();
+                    using (new GUILayout.VerticalScope()) {
+                        GUILayout.Label(TweakStrings.Get(TranslationKeys.PlanetColor.TAIL));
+                        callOnChanged |= Tail.OnGUI();
+                    }
+                }
+            }
         }
 
         callOnChanged |= lastEnabled != Enabled;
