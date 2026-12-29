@@ -1,4 +1,5 @@
-﻿using AdofaiTweaks.Core;
+﻿using System.Globalization;
+using AdofaiTweaks.Core;
 using AdofaiTweaks.Core.Attributes;
 using AdofaiTweaks.Strings;
 using UnityEngine;
@@ -98,7 +99,7 @@ public class MiscellaneousTweak : Tweak
                 TweakStrings.Get(TranslationKeys.Global.TEST_KEY))) {
             bpmString = MoreGUILayout.NamedTextField(TranslationKeys.Global.TEST_KEY, bpmString, 200f);
 
-            if (float.TryParse(bpmString, out float bpm)) {
+            if (float.TryParse(bpmString, NumberStyles.Float, CultureInfo.InvariantCulture, out var bpm)) {
                 Settings.Bpm = bpm;
             }
         }
@@ -108,7 +109,7 @@ public class MiscellaneousTweak : Tweak
 #if DEBUG
     /// <inheritdoc/>
     public override void OnEnable() {
-        bpmString = Settings.Bpm.ToString();
+        bpmString = Settings.Bpm.ToString(CultureInfo.InvariantCulture);
     }
 #endif
 }

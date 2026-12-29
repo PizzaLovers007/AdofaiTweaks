@@ -90,14 +90,15 @@ internal class RestrictGameplayTweak : Tweak {
                     GUILayout.Label(TweakStrings.Get(TranslationKeys.RestrictGameplay.RESTRICT_AVERAGE_ANGLE_THRESHOLD));
 
                     GUILayout.Label(" ±");
-                    var textFieldValue =
-                        Convert.ToSingle(
-                            GUILayout.TextField(Settings.AllowedAverageAngleThreshold.ToString(CultureInfo.InvariantCulture)));
-                    GUILayout.Label("°");
-
-                    if (textFieldValue > 0) {
+                    if (float.TryParse(
+                            GUILayout.TextField(Settings.AllowedAverageAngleThreshold.ToString(CultureInfo.InvariantCulture)),
+                            NumberStyles.Float,
+                            CultureInfo.InvariantCulture,
+                            out var textFieldValue) && textFieldValue > 0) {
                         Settings.AllowedAverageAngleThreshold = textFieldValue;
                     }
+
+                    GUILayout.Label("°");
                 }
 
                 // Select penalty for this restriction

@@ -62,14 +62,14 @@ internal class EditorTweaksTweak : Tweak
                     rotationStepString += ".0";
                 }
 
-                try {
-                    Settings.FloorRotationStep =
-                        Convert.ToSingle(
-                            GUILayout.TextField(
-                                rotationStepString,
-                                GUILayout.MaxWidth(12f * Math.Max(1, rotationStepString.Length))));
-                } catch {
-                    // Do nothing
+                if (float.TryParse(
+                    GUILayout.TextField(
+                        rotationStepString,
+                        GUILayout.MaxWidth(12f * Math.Max(1, rotationStepString.Length))),
+                    NumberStyles.Float,
+                    CultureInfo.InvariantCulture,
+                    out var floorRotationStep)) {
+                    Settings.FloorRotationStep = floorRotationStep;
                 }
 
                 GUILayout.Label("\u00b0");
