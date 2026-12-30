@@ -26,27 +26,50 @@ namespace AdofaiTweaks.Generator
         }
 
         private static void GenerateDatabase() {
-            using (var db = new LiteDatabase("TweakStrings.db")) {
-                db.DropCollection(typeof(TweakString).Name);
-                var collection = db.GetCollection<TweakString>();
-                using (var stream = File.OpenRead("translations.xlsx"))
-                using (var excelReader = ExcelReaderFactory.CreateReader(stream)) {
-                    var dataSet = excelReader.AsDataSet(new ExcelDataSetConfiguration() {
-                        ConfigureDataTable = (_) => new ExcelDataTableConfiguration() {
-                            UseHeaderRow = true,
-                        },
-                    });
-                    foreach (DataTable table in dataSet.Tables) {
-                        // Skip the dashboard sheet as it is just used for
-                        // translators to know what needs to be translated
-                        if (table.TableName == "DASHBOARD") {
-                            continue;
-                        }
+            const string dbPath = "TweakStrings.db";
+            const string tempDbPath = dbPath + ".tmp";
 
-                        collection.InsertBulk(ReadTweakStrings(table));
+            // Build into a temporary database so a failed generation never
+            // leaves the existing TweakStrings.db empty.
+            try {
+                if (File.Exists(tempDbPath)) {
+                    File.Delete(tempDbPath);
+                }
+
+                using (var db = new LiteDatabase(tempDbPath)) {
+                    var collection = db.GetCollection<TweakString>();
+                    using (var stream = File.OpenRead("translations.xlsx"))
+                    using (var excelReader = ExcelReaderFactory.CreateReader(stream)) {
+                        var dataSet = excelReader.AsDataSet(new ExcelDataSetConfiguration() {
+                            ConfigureDataTable = (_) => new ExcelDataTableConfiguration() {
+                                UseHeaderRow = true,
+                            },
+                        });
+                        foreach (DataTable table in dataSet.Tables) {
+                            // Skip the dashboard sheet as it is just used for
+                            // translators to know what needs to be translated
+                            if (table.TableName == "DASHBOARD") {
+                                continue;
+                            }
+
+                            collection.InsertBulk(ReadTweakStrings(table));
+                        }
+                    }
+                    db.Commit();
+                }
+
+                // Verify the new database is readable before replacing the old one.
+                using (var db = new LiteDatabase(tempDbPath)) {
+                    if (db.GetCollection<TweakString>().Count() == 0) {
+                        throw new InvalidOperationException("Generated TweakStrings.db is empty.");
                     }
                 }
-                db.Commit();
+
+                File.Copy(tempDbPath, dbPath, true);
+            } finally {
+                if (File.Exists(tempDbPath)) {
+                    File.Delete(tempDbPath);
+                }
             }
         }
 

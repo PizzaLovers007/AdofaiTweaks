@@ -1,6 +1,8 @@
 msbuild /p:Configuration=Release -m
+if errorlevel 1 exit /b 1
 cd AdofaiTweaks.Generator\bin\Release
 .\AdofaiTweaks.Generator.exe
+if errorlevel 1 exit /b 1
 cd ..\..\..
 set /p version=<VERSION.txt
 mkdir tmp
